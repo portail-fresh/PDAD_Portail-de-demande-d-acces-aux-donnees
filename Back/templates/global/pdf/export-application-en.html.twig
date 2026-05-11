@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            margin: 100px 50px 80px 50px;
+        }
+
+        header {
+            position: fixed;
+            top: -80px;
+            left: 0;
+            right: 0;
+            height: 60px;
+            text-align: center;
+            font-size: 12px;
+            border-bottom: 1px solid #ccc;
+        }
+        h1{}
+        h2{
+            margin-top: 30px; 
+            border-bottom: 1px solid #000; 
+            margin-bottom: 3px!important;
+        }
+        h3 {
+            margin-top: 25px;
+            margin-bottom: 10px;
+            display: block;
+            width: 100%;
+            text-align: left;
+        }
+
+        footer {
+            position: fixed;
+            bottom: -60px;
+            left: 0;
+            right: 0;
+            height: 40px;
+            text-align: center;
+            font-size: 12px;
+            border-top: 1px solid #ccc;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .content {
+            margin-top: 20px;
+        }
+        /* Pour la cellule contenant le texte long */
+        .text-wrap-cell {
+            word-break: break-word;       
+            overflow-wrap: anywhere;      
+            vertical-align: top;
+            padding: 0 !important;       /* supprime l’espace interne du td */
+        }
+
+        .text-wrap-content {
+            display: block;
+            margin: 0 0 6px 0 !important;   /* espace seulement sous le texte */
+            padding: 0 !important;
+            line-height: 1.2;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+       /* Ligne de séparation entre les DOI */
+        .doi-separator td {
+            border-bottom: 1px dashed #ccc;
+            padding-top: 6px;
+            padding-bottom: 10px!important;
+        }
+
+        /* Espacement vertical dans les lignes */
+        .doi-row td {
+            padding-top: 6px;
+            padding-bottom: 4px;
+            vertical-align: top;
+        }
+
+        /* Espacement horizontal entre les deux colonnes */
+        .doi-left {
+            padding-right: 15px;  /* espace à droite de la première colonne */
+            width: 50%; 
+        }
+
+        .doi-right {
+            padding-left: 15px;   /* espace à gauche de la deuxième colonne */
+            width: 50%; 
+        }
+        .bold {
+           font-weight: bold;
+        }
+        .with-tab {
+            padding-left: 15px!important;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>&nbsp;</th>
+            </tr>
+        </thead>
+        <tr>
+            <td style="text-align: right;"><strong>PDAD Platform</strong><br>
+                File request - {{ application.reference }}</td>
+        </tr>
+    </table>
+</header>
+
+<div class="content">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>&nbsp;</th>
+            </tr>
+        </thead>
+        <tr>
+            <td colspan="2"><strong>Date : </strong>{{ application.createdAt|date('d/m/Y') }}</td>
+        </tr>
+        <tr>
+            <td colspan="2"><strong>Full project title : </strong>{{ application.title }}</td>
+        </tr>
+        <tr>
+            <td style="width: 50%; vertical-align: top;"><strong>Data base : </strong>{% if application.cohortDatabase %}{{ application.cohortDatabase.name }}{% endif %}
+            </td>
+            <td style="width: 50%; vertical-align: top;"><strong>Simplified title / Acronym : </strong>{{ application.acronym }}</td>
+        </tr>
+        <tr>
+            <td><strong>Themes : </strong>
+                {% if application.themes|length > 0 %}
+                    <ul>
+                        {% for theme in application.themes %}
+                            <li>{{ theme.name }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+
+    <h2>Project leader and teams</h2>
+    <h3>Project manager</h3>
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>&nbsp;</th>
+            </tr>
+        </thead>
+        <tr>
+            <td style="width: 50%; vertical-align: top;"><strong>Last & First name: </strong> {{ publicationValues['porter_lastname']|default('-') }} {{ publicationValues['porter_firstname']|default('-') }}
+            </td>
+            <td style="width: 50%; vertical-align: top;">
+                <strong>Position : </strong> {{ publicationValues['porter_function']|default('-') }}</td>
+        </tr>
+        <tr>
+            <td style="width: 50%; vertical-align: top;">
+                <strong>Professionnel address : </strong> {{ publicationValues['porter_adress']|default('-') }}</td>
+            <td style="width: 50%; vertical-align: top;">
+                <strong>Professional phone : </strong> {{ publicationValues['porter_phone']|default('-') }}</td>
+        </tr>
+        <tr>
+            <td style="width: 50%; vertical-align: top;">
+                <strong>Professional email : </strong>{{ publicationValues['porter_email']|default('-') }}</td>
+            <td style="width: 50%; vertical-align: top;">
+                <strong>Employer : </strong>{{ publicationValues['porter_institution']|default('-') }}</td>
+        </tr>
+        <tr>
+            <td style="width: 50%; vertical-align: top;">
+                <strong>Laboratory: </strong>{{ publicationValues['porter_laboratory']|default('-') }}</td>
+            <td style="width: 50%; vertical-align: top;"><strong>ORCID number: </strong>{{ publicationValues['porter_orcid']|default('-') }}</td>
+        </tr>
+        <tr>
+            <td colspan="2" style="font-style: italic; font-size: 12px; color: #555; padding-top: 10px; padding-bottom: 5px;">
+                Key relevant publications:
+            </td>
+        </tr>
+        {% set indexes_doi = [] %}
+        {# Trouver tous les index disponibles dans les clés #}
+        {% for key, value in publicationValues %}
+            {% if key starts with 'porter_doi_' %}
+                {% set parts = key|split('_') %}
+                {% set index = parts|last %}
+                {% if index not in indexes_doi %}
+                    {% set indexes_doi = indexes_doi|merge([index]) %}
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+        {% if indexes_doi is not empty %}
+            {% for i in indexes_doi %}
+                <tr class="doi-row">
+                    <td class="doi-left">
+                        <strong> DOI : </strong>
+                        {{ publicationValues['porter_doi_' ~ i]|default('-') }}
+                    </td>
+                     <td class="doi-right">
+                        <strong>Publication name : </strong>
+                        {{ publicationValues['porter_doi_name_' ~ i]|default('-') }}
+                    </td>
+                </tr>
+                <tr class="doi-row">
+                    <td class="doi-left">
+                        <strong> Authors of the publication : </strong>
+                        {{ publicationValues['porter_doi_author_' ~ i]|default('-') }}
+                    </td>
+                    <td class="doi-right">
+                        <strong> Newspaper : </strong>
+                        {{ publicationValues['porter_doi_journal_' ~ i]|default('-') }}
+                    </td>
+                </tr>
+                 {# ajout ligne de séparation sauf après le dernier DOI #}
+                {% if not loop.last %}
+                    <tr class="doi-separator">
+                        <td colspan="2"></td>
+                    </tr>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    </table>
+    {% set indexes_members_team = [] %}
+    {% for key, value in publicationValues %}
+        {% if key starts with 'membre_email_' %}
+            {% set parts = key|split('_') %}
+            {% set index = parts|last %}
+            {% if index not in indexes_members_team %}
+                {% set indexes_members_team = indexes_members_team|merge([index]) %}
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+    {% if indexes_members_team is not empty %}
+        <h3>Team members involved in the project</h3>
+        {% for i in indexes_members_team %}
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th>&nbsp;</th>
+                    </tr>
+                </thead>
+                <tr>
+                    <td style="width: 50%; vertical-align: top;"><strong>Last & First name: </strong> {{ publicationValues['membre_lastname_' ~ i]|default('-') }} {{ publicationValues['membre_firstname_' ~ i]|default('-') }}
+                    </td>
+                    <td style="width: 50%; vertical-align: top;">
+                        <strong>Position: </strong> {{ publicationValues['membre_function_' ~ i]|default('-') }}</td>
+                </tr>
+                <tr>
+                    <td style="width: 50%; vertical-align: top;"><strong>Role in the study: </strong> {{ publicationValues['membre_mission_' ~ i]|default('-') }}</td>
+                    <td style="width: 50%; vertical-align: top;">
+                        <strong>Professional address: </strong> {{ publicationValues['membre_adress_' ~ i]|default('-') }}</td>
+                </tr>
+                <tr>
+                    <td style="width: 50%; vertical-align: top;">
+                        <strong>Professional phone: </strong> {{ publicationValues['membre_phone_' ~ i]|default('-') }}</td>
+                    <td style="width: 50%; vertical-align: top;">
+                        <strong>Professional email: </strong> {{ publicationValues['membre_email_' ~ i]|default('-') }}</td>
+                </tr>
+                <tr>
+                    <td style="width: 50%; vertical-align: top;">
+                        <strong>Employer: </strong> {{ publicationValues['membre_institution_' ~ i]|default('-') }}
+                    </td>
+                    <td style="width: 50%; vertical-align: top;">
+                        <strong>Laboratory: </strong> {{ publicationValues['membre_laboratory_' ~ i]|default('-') }}
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2"><strong>ORCID number: </strong> {{ publicationValues['membre_orcid_' ~ i]|default('-') }}
+                    </td>
+                </tr>
+            </table>
+            </br>
+        {% endfor %}
+    {% endif %}
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>&nbsp;</th>
+            </tr>
+        </thead>
+        {% set indexes_membre_doi = [] %}
+        {% for key, value in publicationValues %}
+            {% if key starts with 'membre_doi_' %}
+                {% set parts = key|split('_') %}
+                {% set index = parts|last %}
+                {% if index not in indexes_membre_doi %}
+                    {% set indexes_membre_doi = indexes_membre_doi|merge([index]) %}
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+        {% if indexes_membre_doi is not empty %}
+            <tr>
+                <td colspan="2" style="font-style: italic; font-size: 12px; color: #555; padding-top: 10px; padding-bottom: 5px;">
+                    Key relevant publications from the team:
+                </td>
+            </tr>
+            {% for i in indexes_membre_doi %}
+                <tr class="doi-row">
+                    <td class="doi-left">
+                        <strong>DOI : </strong>{{ publicationValues['membre_doi_' ~ i]|default('-') }}</td>
+                     <td class="doi-right">
+                        <strong>Publication name :</strong>{{ publicationValues['member_doi_name_' ~ i]|default('-') }}
+                    </td>
+                </tr>
+                <tr class="doi-row">
+                    <td class="doi-left">
+                        <strong>Authors of the publication : </strong>
+                        {{ publicationValues['member_doi_author_' ~ i]|default('-') }}
+                    </td>
+                     <td class="doi-right">
+                        <strong>Newspaper : </strong>
+                        {{ publicationValues['member_doi_journal_' ~ i]|default('-') }}
+                    </td>
+                </tr>
+                 {# ajout ligne de séparation sauf après le dernier DOI #}
+                {% if not loop.last %}
+                    <tr class="doi-separator">
+                        <td colspan="2"></td>
+                    </tr>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    </table>
+    <h2>The project</h2>
+    <h3>General informations</h3>
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>&nbsp;</th>
+            </tr>
+        </thead>
+        <tr>
+            <td colspan="2" class="text-wrap-cell">
+                <strong>Project summary :</strong>
+                <div class="text-wrap-content">
+                    {{ publicationValues['project_resume']|default('-')|raw }}
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="text-wrap-cell">
+            <strong> Public summary : </strong> 
+                <div class="text-wrap-content">
+                    {{ publicationValues['project_synthese']|default('-')|raw}}
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="text-wrap-cell">
+                <strong>Main objective : </strong> 
+                <div class="text-wrap-content">
+                    {{ publicationValues['project_object_principal']|default('-')|raw }}
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2"><strong>Secondary objective(s): </strong> {{ publicationValues['project_object_secondary']|default('-')|raw }}</td>
+        </tr>
+        <tr>
+            <td colspan="2"><strong>Themes: </strong> 
+              {% if application.themes|length > 0 %}
+                <ul>
+                 {% for theme in application.themes %}
+                     <li>{{ theme.name }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2"><strong>Originality of the project and potential impact of expected results: </strong>
+            {{ publicationValues['project_originility']|default('-') |raw}}</td>
+        </tr>
+        <tr>
+            <td colspan="2"><strong>Expected promotion(s) (publications, communications, etc.): </strong>
+            {{ publicationValues['project_valuation']|default('-') }}</td>
+        </tr>
+        
+        <tr>
+            <td colspan="2"><strong>Project schedule: </strong>
+                {% set start_date = publicationValues['project_start_date']|default(null) %}
+                {% set end_date = publicationValues['project_end_date']|default(null) %}
+
+                {% if start_date %}
+                    {{ start_date|date('d/m/Y') }}
+                {% else %}
+                    ---
+                {% endif %}
+
+                -
+
+                {% if end_date %}
+                    {{ end_date|date('d/m/Y') }}
+                {% else %}
+                    ---
+                {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 50%; vertical-align: top;"><strong>Project budget: </strong> {{ publicationValues['project_budget']|default('-') }}</td>
+            <td style="width: 50%; vertical-align: top;"><strong>Budget for data access: </strong> 
+            {{ publicationValues['data_access_budget']|default('-') }}</td>
+        </tr>
+        <tr>
+            <td colspan="2"><strong>Funding sources: </strong> {{ publicationValues['eprojet_funding']|default('-') }}</td>
+        </tr>
+    </table>
+
+    <h2>Studied population</h2>
+
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>&nbsp;</th>
+            </tr>
+        </thead>
+        <tr>
+            <td colspan="2"><strong>Inclusion/exclusion criteria or definition of the population : </strong> 
+            {{ publicationValues['population_features']|default('-') |raw}}</td>
+        </tr>
+        <tr>
+            <td colspan="2"><strong>Inclusion period: </strong> 
+                {% set start_date = publicationValues['population_start_date']|default(null) %}
+                {% set end_date = publicationValues['population_end_date']|default(null) %}
+
+                {% if start_date %}
+                    {{ start_date|date("d/m/Y") }}
+                {% else %}
+                    ---
+                {% endif %}
+
+                -
+
+                {% if end_date %}
+                    {{ end_date|date("d/m/Y") }}
+                {% else %}
+                    ---
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+
+    <h2>Expected data</h2>
+
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>&nbsp;</th>
+            </tr>
+        </thead>
+        <tr>
+            <td colspan="2">
+                <div><strong>Variables of interest : </strong></div>
+                {% if publicationValues['variables_interest_input'] is defined and publicationValues['variables_interest_input'] is not empty %} 
+                    <div class="with-tab">
+                        <span class="bold with-tab"> Category of data of interest </span>
+                        <p>
+                            <ul>
+                                {% for dataCategory in publicationValues['variables_interest_input'] %}
+                                    <li> {% if dataCategory %} {{ dataCategory }} {% endif %} </li>
+                                {% endfor %}
+                            </ul>
+                        </p>
+                    </div>
+                {% endif %}
+                {% if documentVariableInterestFileName != '' %}
+                    <div class="with-tab">
+                        <span class = "bold with-tab"> Uploaded file </span>
+                        <p class="with-tab">
+                            {{ documentVariableInterestFileName }}
+                        </p>
+                    </div>
+                {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2"><strong>Any details to be provided: </strong>{{ publicationValues['variables_interest_details']|default('-') |raw }}</td>
+        </tr>
+        <tr>
+            <td colspan="2"><strong>Justification of the relevance of the requested data categories: </strong>{{ publicationValues['justification_data_category']|default('-') |raw }}</td>
+        </tr>
+        <tr>
+            <td style="width: 50%; vertical-align: top;"><strong>Matching of personal data: </strong>
+                {% set data_matching = publicationValues['data_matching']|default(null) %}
+
+                    {% if data_matching is same as('true') 
+                    or data_matching is same as(true) 
+                    or data_matching is same as(1) 
+                    or data_matching is same as('1') %}
+                    Yes
+                {% elseif data_matching is same as('false') 
+                    or data_matching is same as(false) 
+                    or data_matching is same as(0) 
+                    or data_matching is same as('0') %}
+                    No
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+            {% if data_matching is same as('true') 
+                    or data_matching is same as(true) 
+                    or data_matching is same as(1) 
+                    or data_matching is same as('1') %}
+               <td style="width: 50%; vertical-align: top;">
+               <strong>Which database(s) to match with? </strong> {{ publicationValues['data_matching_base']|default('-') }}</td>
+            {% endif %}
+        </tr>
+         <tr>
+            <td style="width: 50%; vertical-align: top;"><strong>Request for biological sample(s)?</strong>
+            {% set request_samples = publicationValues['request_samples']|default(null) %}
+               {% set request_samples = publicationValues['request_samples']|default(null) %}
+
+                {% if request_samples is same as(1) 
+                    or request_samples is same as('1')
+                    or request_samples is same as(true)
+                    or request_samples is same as('true') %}
+                    Yes
+
+                {% elseif request_samples is same as(0) 
+                    or request_samples is same as('0')
+                    or request_samples is same as(false)
+                    or request_samples is same as('false') %}
+                    No
+
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+              {% if request_samples is same as(1) 
+                    or request_samples is same as('1')
+                    or request_samples is same as(true)
+                    or request_samples is same as('true') %}
+                <td style="width: 50%; vertical-align: top;"><strong>Which type(s) of sample(s) are requested? </strong> {{ publicationValues['request_samples_type']|default('') }}</td>
+              {% endif %}
+        </tr>
+    </table>
+
+    <h2>Legal / Admin</h2>
+    <table style="width: 100%; border-collapse: collapse;">
+        {% set const_identification_val = publicationValues['const_identification']|default(null) %}
+        <tr>
+            <td colspan="2"><strong>Request for directly identifiable variables: </strong>
+                {% if const_identification_val is same as(1) 
+                    or const_identification_val is same as('1') 
+                    or const_identification_val is same as(true) 
+                    or const_identification_val is same as('true') %}
+                    Yes
+                {% elseif const_identification_val is same as(0) 
+                    or const_identification_val is same as('0') 
+                    or const_identification_val is same as(false) 
+                    or const_identification_val is same as('false') %}
+                    False
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% if const_identification_val %}
+            {% if const_identification_val is same as(1) 
+                or const_identification_val is same as('1') 
+                or const_identification_val is same as(true) 
+                or const_identification_val is same as('true') %}
+                <tr>
+                    <td colspan="2">
+                        <strong>Justification: </strong>{{ publicationValues['justif_legal_admin_vars_direct']|default('-') |raw }}
+                    </td>
+                </tr>
+            {% endif %}
+        {% endif %}       
+        <tr>
+            <td style="text-align: left; padding: 5px;"><h3>Data controller</h3></td>
+        </tr>
+         <tr>
+            {% set responsible_processing_name_other = publicationValues['responsible_processing_name_other']|default(null) %}
+            {% if responsible_processing_name_other %}
+                <td style="width: 50%; vertical-align: top;"><strong>Entity name : </strong>{{ publicationValues['responsible_processing_name_hidden']|default('-') }}</td>
+                <td style="width: 50%; vertical-align: top;">
+                  {{ publicationValues['responsible_processing_name_other'] }}
+                </td>
+            {% else %}
+                <td colspan="2"><strong>Entity name : </strong>{{ publicationValues['responsible_processing_name_hidden']|default('-') }}</td>
+            {% endif %}
+        </tr>
+         <tr>
+            <td colspan="2">
+                <strong>Status : </strong> 
+                {% if publicationValues['responsible_processing_statuts']== "publique" %} public 
+                {% elseif publicationValues['responsible_processing_statuts'] == 'privee' %} Private {% endif %}
+            </td>
+        </tr>
+        {% if publicationValues['responsible_processing_statuts'] == 'publique' %}
+        <tr>
+            <td colspan="2">
+                <strong>Is your data controller the same as one or more of the data controllers of the requested cohort/database?</strong>
+                {% if publicationValues['responsible_processing_statut_identique_ou_differe'] == "Identique" %}
+                    Yes
+                {% elseif publicationValues['responsible_processing_statut_identique_ou_differe'] == 'différent' %}
+                    No
+                {% endif %}
+            </td>
+        </tr>
+
+    {% if publicationValues['responsible_processing_statut_identique_ou_differe'] == "différent" %}
+        <tr>
+            <td colspan="2"><strong>Registered office address: </strong>{{ publicationValues['responsable_processing_adress']|default('-') }}</td>
+        </tr>
+
+        <tr>
+            <td colspan="2" style="font-style: italic; font-size: 12px; color: #555; padding-top: 10px; padding-bottom: 5px;">
+               Project sponsor (if different from the data controller)
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 50%; vertical-align: top;">
+                <strong>Last & First name: </strong>{{ publicationValues['responsible_processing_porteur_lastname']|default('-') }} {{ publicationValues['responsible_processing_porteur_firstname']|default('') }}
+            </td>
+            <td style="width: 50%; vertical-align: top;">
+                <strong>Adress siege : </strong>{{ publicationValues['responsible_processing_adress']|default('-') }}
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2" style="font-style: italic; font-size: 12px; color: #555; padding-top: 10px; padding-bottom: 5px;">
+                Administrative representative and their title (if different from the project sponsor)
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 50%; vertical-align: top;">
+                <strong>Last & First name: </strong>{{ publicationValues['responsible_processing_lastname']|default('-') }} {{ publicationValues['responsible_processing_firstname']|default('-') }}
+            </td>
+            <td style="width: 50%; vertical-align: top;">
+                <strong>Professional email: </strong>{{ publicationValues['responsible_processing_email']|default('-') }}
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2" style="font-style: italic; font-size: 12px; color: #555; padding-top: 10px; padding-bottom: 5px;">
+                Data Protection Officer (DPO)
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 50%; vertical-align: top;">
+                <strong>Last & First name: </strong>{{ publicationValues['responsible_processing_dpo_lastname']|default('-') }} {{ publicationValues['responsible_processing_dpo_firstname']|default('-') }}
+            </td>
+            <td style="width: 50%; vertical-align: top;">
+                <strong>Email professionnel : </strong>{{ publicationValues['responsible_processing_dpo_email']|default('-') }}
+            </td>
+        </tr>
+    {% endif %}
+{% endif %}
+
+        {% if publicationValues['responsible_processing_statuts'] == 'privee' %}
+         <tr>
+                <td colspan="2">
+                    <strong>Justification for serving the public interest: </strong>{{ publicationValues['project_porter_justifaction']|default('-')}}
+                </td>
+         </tr>
+        {% endif %}
+        <tr>
+           <th scope="col" style="text-align: left; padding: 5px;"><h3>Third-party processors with data access</h3></th>
+        </tr>
+        <tr>
+            {% set sous_traitant = publicationValues['sous-traitant']|default(null) %}
+            <td colspan="2">
+              <strong> Do you expect that one or more subcontractors will have access to the data you are requesting? </strong>
+                {% if sous_traitant is same as(1) 
+                    or sous_traitant is same as('1') 
+                    or sous_traitant is same as(true) 
+                    or sous_traitant is same as('true') %}
+                    Yes
+                {% elseif sous_traitant is same as(0) 
+                    or sous_traitant is same as('0') 
+                    or sous_traitant is same as(false) 
+                    or sous_traitant is same as('false') %}
+                    No
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+            {% if sous_traitant %}
+                {% if sous_traitant is same as(1) 
+                    or sous_traitant is same as('1') 
+                    or sous_traitant is same as(true) 
+                    or sous_traitant is same as('true') %}
+                    {% set indexes_sub_contractors = [] %}
+                        {% for key, value in publicationValues %}
+                            {% if key starts with 'sub_contractors_name_' %}
+                                {% set parts = key|split('_') %}
+                                {% set index = parts|last %}
+                                {% if index not in indexes_sub_contractors %}
+                                    {% set indexes_sub_contractors = indexes_sub_contractors|merge([index]) %}
+                                {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                        {% if indexes_sub_contractors is not empty %}
+                
+                            {% for i in indexes_sub_contractors %}
+                                <tr>
+                                    <td style="width: 50%; vertical-align: top;"><strong>Entity name: </strong>{{ publicationValues['sub_contractors_name_hidden_' ~ i]|default('-') }}</td>
+                                    <td style="width: 50%; vertical-align: top;">
+                                        <strong>Rôle: </strong>{{ publicationValues['sub_contractors_role_' ~ i]|default('-') }}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">
+                                        <strong>Address: </strong>{{ publicationValues['sub_contractors_adress_' ~ i]|default('-') }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"
+                                        style="font-style: italic; font-size: 12px; color: #555; padding-top: 10px; padding-bottom: 5px;">
+                                        Manager
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 50%; vertical-align: top;"><strong>Last & First name: </strong>{{ publicationValues['sub_contractors_lastname_' ~ i]|default('-') }} {{ publicationValues['sub_contractors_firstname_' ~ i]|default('-') }}
+                                    </td>
+                                    <td style="width: 50%; vertical-align: top;">
+                                        <strong>Professional email: </strong>{{ publicationValues['sub_contractors_email_' ~ i]|default('-') }}</td>
+                                </tr>
+                                {% if not loop.last %}
+                                    <tr class="doi-separator">
+                                        <td colspan="2"></td>
+                                    </tr>
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                {% endif %}
+            {% endif %}
+
+        </tr>
+        <tr>
+           <th scope="col" style="text-align: left; padding: 5px;"><h3>Data hosting</h3></th>
+        </tr>
+        <tr>
+            <td colspan="2"><strong>Nature of the data host: </strong>
+                {% set accommodation_tiers_val = publicationValues['accommodation_tiers']|default(null) %}
+                {% if accommodation_tiers_val %}
+                    {% if accommodation_tiers_val == "entite" %}
+                        Personal system or one proposed by the entity responsible for the processing
+                    {% elseif accommodation_tiers_val == "fc" %}
+                        France Cohortes
+                    {% elseif accommodation_tiers_val == "tiers" %}
+                        Third-party subcontractor
+                    {% elseif accommodation_tiers_val == "casd" %}
+                        Secure Data Access Center
+                    {% elseif accommodation_tiers_val == "na" %}
+                        I don't know
+                    {% endif %}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+         
+        {% if publicationValues['accommodation_tiers'] == "tiers" %}
+            <tr>
+                <td style="width: 50%; vertical-align: top;"><strong>Name of the third-party subcontractor: </strong>{{ publicationValues['tiers_entity_name']|default('-') }}</td>
+                <td style="width: 50%; vertical-align: top;"><strong>Address: </strong>{{ publicationValues['tiers_entity_address']|default('-') }}</td>
+            </tr>
+            <tr>
+              <td colspan="2"><strong>Geographic hosting location (country): </strong>{{ publicationValues['tiers_entity_geo']|default('-') }}</td>
+            </tr>
+        {% endif %}
+        <tr>
+            <td colspan="2"><strong>Desired retention duration: </strong>{{ publicationValues['data_conservation_duration']|default('-') }}</td>
+        </tr>
+        <tr>
+            <td colspan="2"><strong>Nature of CNIL prior formalities for the project:</strong>
+            {% set data_conservation_cnil_val = publicationValues['data_conservation_cnil']|default(null) %}
+            {% if data_conservation_cnil_val %}
+
+                {% if data_conservation_cnil_val == "autorisation" %}
+                    Authorization for processing
+                {% elseif data_conservation_cnil_val == "mr" %}
+                    Reference methodology </strong>{{ publicationValues['data_conservation_cnil_reference']|default('-') }}
+                {% elseif publicationValues['data_conservation_cnil']== "dispense" %}
+                    Dispensed
+                {% elseif data_conservation_cnil_val == "dispense" %}
+                    I don't know
+                {% endif %}
+            {% else %}
+                -
+            {% endif %}
+            </td>
+        </tr>
+    </table>
+</div>
+
+<script type="text/php">
+    if (isset($pdf)) {
+        $pdf->page_script('
+            $font = $fontMetrics->get_font("Arial", "normal");
+            $size = 10;
+            $pdf->text(520, 820, "Page $PAGE_NUM / $PAGE_COUNT", $font, $size);
+        ');
+    }
+
+</script>
+
+</body>
+</html>

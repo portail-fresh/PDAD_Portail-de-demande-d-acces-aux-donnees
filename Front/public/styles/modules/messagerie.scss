@@ -1,0 +1,256 @@
+//messagerie
+.Messagerie-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.Messagerie-toggle-button {
+  position: absolute;
+  top: 10px;
+  z-index: 10;
+  background: #005eb8;
+  border: none;
+  transition: left 0.3s ease;
+  width: 35px !important;
+  height: 35px !important;
+  font-size: 20px !important;
+}
+
+.Messagerie-toggle-button.expanded {
+  left: -40px
+}
+
+.Messagerie-toggle-button.collapsed {
+  left: -20px;
+}
+
+.Messagerie-layout {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  padding: 10px;
+  transition: opacity 0.3s ease;
+  background-color: #e2e9f2;
+}
+
+.Messagerie-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.Messagerie-content-div {
+  display: flex;
+  margin-top: 10px;
+  overflow-y: auto;
+  max-height: 302px;
+
+  .ant-list {
+    flex: 1;
+  }
+}
+
+.Messagerie-content-div-empty {
+  display: flex;
+  margin-top: 20px;
+  flex-grow: 1;
+  overflow-y: auto;
+  height: 450px;
+  padding: 10px;
+  justify-content: center;
+}
+
+.Messagerie-content-div * {
+  font-size: 15px !important;
+}
+
+/* Make Bubbles More Rounded */
+.Messagerie-message-bubble {
+  max-width: 65%;
+  padding: 10px 14px;
+  border-radius: 15px;
+  font-size: 14px;
+  color: #000;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+/* Sent Messages (Chercheur Externe) */
+.Messagerie-message-bubble.sent {
+  background: #e2f7cb;
+  /* Softer green */
+  border: 1px solid #c3e6a4;
+}
+
+/* Received Messages (Admin) */
+.Messagerie-message-bubble.received {
+  background: #ffffff;
+  border: 1px solid #ddd;
+}
+
+
+
+/* Timestamp - Reduce Size and Align to Right */
+.Messagerie-timestamp {
+  font-size: 11px;
+  text-align: right;
+  color: #777;
+  margin-top: 4px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.Messagerie-input-field {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background: #fff;
+  border-top: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.Input-messagerie-field {
+  flex-grow: 1;
+  margin-right: 10px;
+  border-radius: 20px;
+  padding: 10px;
+}
+
+.Messagerie-send-button {
+  background: #25D366;
+  border: none;
+}
+
+.messagerie-toggle-bar {
+  background-color: #1677ff;
+  border-radius: 8px;
+  min-height: 100%;
+  min-height: 548px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+
+  &_number {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    border-radius: 50%;
+    background-color: #16df61;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    z-index: 99999;
+    margin-top: -46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 18px;
+  }
+
+  &:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+  }
+}
+
+.full-height-wrapper {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+.dynamic-form-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+
+  .ant-card-body {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+}
+
+.messagerie-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+}
+
+.Messagerie-card {
+  background: white;
+  width: 40%;
+  height: 100%;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.Messagerie-close-button {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+
+
+
+
+.ant-float-btn-icon {
+  font-size: 35px !important;
+  width: 30px !important;
+}
+
+
+.float-button-messageire {
+  right: 30px;
+  bottom: 30px;
+  height: 60px;
+  width: 60px;
+}
+
+.messageOutlined-style {
+  font-size: 30px;
+}
+
+.Messagerie-title {
+  display: flex;
+  justify-content: center;
+  margin-top: 5px;
+  margin-left: 8px;
+}
+
+
+
+.PendingUploadPreview {
+  margin-bottom: 8px;
+  max-height: 120px;
+  overflow-y: auto;
+  padding-right: 8px;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+  background: #fafafa;
+}

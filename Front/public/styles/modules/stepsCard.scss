@@ -1,0 +1,35 @@
+.stepsCard {
+  min-height: pxtoem(166);
+  position: relative;
+  margin-bottom: 0 !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 0% 0% !important;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  &__number {
+    position: absolute;
+    top: pxtoem(10, 70);
+    left: pxtoem(10, 70);
+    font-size: pxtoem(35);
+    font-weight: 700;
+    color: $color-text-blue;
+    opacity: 0.15;
+    z-index: 0;
+  }
+
+  &__icon {
+    margin-bottom: pxtoem(7);
+    margin-top: 13% !important;
+    font-size: 14px !important;
+  }
+
+  &__description {
+    color: $color-textLight;
+    font-size: pxtoem(17);
+    margin-bottom: 0% !important;
+  }
+}

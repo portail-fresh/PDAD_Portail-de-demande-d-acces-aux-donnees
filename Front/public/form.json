@@ -1,0 +1,3177 @@
+{
+  "title": {
+    "fr": "Formulaire de demande d’accès aux données",
+    "en": "Data Access Request Form"
+  },
+  "description": "",
+  "buttons": [
+    {
+      "type": "submit",
+      "label": {
+        "fr": "Enregistrer le brouillon",
+        "en": "Save draft"
+      },
+      "action": "saveAsDraft",
+      "roles": [
+        "ROLE_RESEARCHER",
+        "ROLE_OPERATOR",
+        "ROLE_ADMIN",
+        "ROLE_SUPERADMIN"
+      ],
+      "steps": [0]
+    },
+    {
+      "type": "submit",
+      "label": {
+        "fr": "Notifier les commentaires en attente",
+        "en": "Email Pending Comments"
+      },
+      "action": "sendComments",
+      "roles": ["ROLE_RESEARCHER", "ROLE_OPERATOR", "ROLE_ADMIN"],
+      "steps": [2],
+      "otherCondition": "data?.hasPendingComments === true && data?.statusKey === 'instruction' ",
+      "tooltip": {
+        "fr": "Cette action envoie un email pour notifier les commentaires en attente",
+        "en": "This action sends an email to notify pending comments"
+      }
+    },
+    {
+      "type": "submit",
+      "label": {
+        "fr": "Enregistrer les modifications",
+        "en": "Save changes"
+      },
+      "action": "saveAsDraft",
+      "roles": [
+        "ROLE_RESEARCHER",
+        "ROLE_OPERATOR",
+        "ROLE_ADMIN",
+        "ROLE_SUPERADMIN"
+      ],
+      "steps": [2],
+      "otherCondition": "data?.isDraft === true && isOwner === true"
+    },
+    {
+      "type": "submit",
+      "label": {
+        "fr": "Envoyer la demande",
+        "en": "Submit request"
+      },
+      "action": "sendApplication",
+      "roles": [
+        "ROLE_RESEARCHER",
+        "ROLE_OPERATOR",
+        "ROLE_ADMIN",
+        "ROLE_SUPERADMIN"
+      ],
+      "steps": [0]
+    },
+    {
+      "type": "submit",
+      "label": {
+        "fr": "Soumettre la demande",
+        "en": "Submit the request"
+      },
+      "action": "soumisApplication",
+      "roles": [
+        "ROLE_RESEARCHER",
+        "ROLE_OPERATOR",
+        "ROLE_ADMIN",
+        "ROLE_SUPERADMIN"
+      ],
+      "steps": [2],
+      "otherCondition": "data?.isDraft === true && isOwner === true "
+    },
+    {
+      "type": "button",
+      "label": {
+        "fr": "Refuser la demande",
+        "en": "Reject the request"
+      },
+      "action": "refusAppliacation",
+      "roles": ["ROLE_ADMIN"],
+      "steps": [1],
+      "otherCondition": "data?.isEligible === false && data.actions?.eligibility_can_accept === true"
+    },
+    {
+      "type": "button",
+      "label": {
+        "fr": "Accepter la demande",
+        "en": "Accept the request"
+      },
+      "action": "acceptApplication",
+      "roles": ["ROLE_ADMIN"],
+      "steps": [1],
+      "otherCondition": "data?.isEligible === false && data.actions?.eligibility_can_accept === true"
+    },
+    {
+      "type": "button",
+      "label": {
+        "fr": "Exporter en PDF",
+        "en": "Export as PDF"
+      },
+      "action": "export",
+      "roles": ["ROLE_RESEARCHER", "ROLE_ADMIN", "ROLE_SUPERADMIN"]
+    },
+    {
+      "type": "button",
+      "label": {
+        "fr": "Evaluer la demande",
+        "en": "Evaluate the request"
+      },
+      "action": "evalApplication",
+      "roles": ["ROLE_OPERATOR"],
+      "otherCondition": "data.actions?.can_evaluate === true",
+      "steps": [3]
+    },
+    {
+      "type": "button",
+      "label": {
+        "fr": "Fermer",
+        "en": "Close"
+      },
+      "action": "close",
+      "roles": [
+        "ROLE_RESEARCHER",
+        "ROLE_OPERATOR",
+        "ROLE_ADMIN",
+        "ROLE_SUPERADMIN"
+      ],
+      "steps": [0, 1, 2, 3, 4, 5, 6]
+    }
+  ],
+  "fields": [
+    {
+      "reference": "choice_data_base",
+      "type": "select",
+      "alwaysRequired": true,
+      "label": {
+        "fr": "Choix de la base de données",
+        "en": "Choice of the la base de données"
+      },
+      "rules": [
+        {
+          "required": true,
+          "message": {
+            "fr": "Champ obligatoire",
+            "en": "Required field"
+          }
+        }
+      ],
+      "col": "col-md-12",
+      "options": [
+        {
+          "value": 1,
+          "label": {
+            "fr": "Cohorte A",
+            "en": "Cohorte A"
+          }
+        },
+        {
+          "value": 2,
+          "label": {
+            "fr": "Cohorte B",
+            "en": "Cohorte B"
+          }
+        },
+        {
+          "value": 4,
+          "label": {
+            "fr": "CKDREIN",
+            "en": "Cohorte B"
+          }
+        },
+        {
+          "value": 19,
+          "label": {
+            "fr": "Cohorte Betaww",
+            "en": "Cohorte Betaww"
+          }
+        }
+      ]
+    },
+    {
+      "reference": "title_complet",
+      "type": "text",
+      "alwaysRequired": true,
+      "label": {
+        "fr": "Titre complet du projet",
+        "en": "Full project title"
+      },
+      "rules": [
+        {
+          "required": true,
+          "message": {
+            "fr": "Champ obligatoire",
+            "en": "Required field"
+          }
+        }
+      ],
+      "col": "col-md-12"
+    },
+    {
+      "reference": "title_acronym",
+      "type": "text",
+      "label": {
+        "fr": "Titre simplifié / Acronyme",
+        "en": "Simplified title / Acronym"
+      },
+      "rules": [
+        {
+          "required": false,
+          "message": {
+            "fr": "Champ obligatoire",
+            "en": "Required field"
+          }
+        }
+      ],
+      "col": "col-md-12"
+    },
+    {
+      "reference": "project_leader_teams",
+      "type": "collapse",
+      "label": {
+        "fr": "Porteur du projet et équipes",
+        "en": "Project leader and teams"
+      },
+      "panels": [
+        {
+          "reference": "info_project",
+          "label": {
+            "fr": "",
+            "en": ""
+          },
+          "fields": []
+        },
+        {
+          "reference": "porter_project",
+          "label": {
+            "fr": "Responsable du projet",
+            "en": "Project manager"
+          },
+          "fields": [
+            {
+              "reference": "porter_lastname",
+              "type": "text",
+              "alwaysRequired": true,
+              "label": {
+                "fr": "Nom",
+                "en": "Last name"
+              },
+              "rules": [
+                {
+                  "required": true,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                },
+                {
+                  "pattern": "^[A-Za-zÀ-ÖØ-öø-ÿ\\s-]+$",
+                  "message": {
+                    "fr": "Les caractères spéciaux (&:!.'@$*<>§…) sont interdits",
+                    "en": "Special characters (&:!.'@$*<>§…) are not allowed"
+                  }
+                },
+                {
+                  "pattern": "^(?=.{2,50}$)(?=(?:.*[A-Za-zÀ-ÖØ-öø-ÿ]){2,}).*$",
+                  "message": {
+                    "fr": "Le nom doit contenir entre 2 et 50 lettres",
+                    "en": "Last name must be between 2 and 50 letters"
+                  }
+                }
+              ],
+              "col": "col-md-6",
+              "defaultValue": "Petit"
+            },
+            {
+              "reference": "porter_firstname",
+              "type": "text",
+              "alwaysRequired": true,
+              "label": {
+                "fr": "Prénom",
+                "en": "First name"
+              },
+              "rules": [
+                {
+                  "required": true,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                },
+                {
+                  "pattern": "^[A-Za-zÀ-ÖØ-öø-ÿ\\s-]+$",
+                  "message": {
+                    "fr": "Les caractères spéciaux (&:!.'@$*<>§…) sont interdits",
+                    "en": "Special characters (&:!.'@$*<>§…) are not allowed"
+                  }
+                },
+                {
+                  "pattern": "^(?=.{2,50}$)(?=(?:.*[A-Za-zÀ-ÖØ-öø-ÿ]){2,}).*$",
+                  "message": {
+                    "fr": "Le prénom doit contenir entre 2 et 50 lettres",
+                    "en": "First name must be between 2 and 50 letters"
+                  }
+                }
+              ],
+              "col": "col-md-6",
+              "defaultValue": "Lucas "
+            },
+            {
+              "reference": "porter_function",
+              "type": "text",
+              "alwaysRequired": true,
+              "label": {
+                "fr": "Fonction",
+                "en": "Position"
+              },
+              "rules": [
+                {
+                  "required": true,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6",
+              "defaultValue": null
+            },
+            {
+              "reference": "porter_adress",
+              "type": "text",
+              "alwaysRequired": true,
+              "label": {
+                "fr": "Adresse professionnelle",
+                "en": "Professionnel address"
+              },
+              "rules": [
+                {
+                  "required": true,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6",
+              "defaultValue": {
+                "fr": "12 Rue des Sciences, 69007 Lyon, France",
+                "en": "12 Rue des Sciences, 69007 Lyon, France"
+              }
+            },
+            {
+              "reference": "porter_phone",
+              "type": "tel",
+              "label": {
+                "fr": "Téléphone professionnel",
+                "en": "Professional phone"
+              },
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6",
+              "defaultValue": "612345678"
+            },
+            {
+              "reference": "porter_email",
+              "type": "email",
+              "alwaysRequired": true,
+              "label": {
+                "fr": "Email professionnel",
+                "en": "Professional email"
+              },
+              "rules": [
+                {
+                  "required": true,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                },
+                {
+                  "type": "email",
+                  "message": {
+                    "fr": "Format d’email invalide",
+                    "en": "Invalid Email format"
+                  }
+                }
+              ],
+              "col": "col-md-6",
+              "defaultValue": "test@test.com"
+            },
+            {
+              "reference": "porter_institution",
+              "type": "text",
+              "alwaysRequired": true,
+              "label": {
+                "fr": "Employeur",
+                "en": "Employer"
+              },
+              "rules": [
+                {
+                  "required": true,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6",
+              "defaultValue": "Université de Lyon"
+            },
+            {
+              "reference": "porter_laboratory",
+              "type": "text",
+              "alwaysRequired": true,
+              "label": {
+                "fr": "Laboratoire",
+                "en": "Laboratory"
+              },
+              "rules": [
+                {
+                  "required": true,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6",
+              "defaultValue": "Laboratoire de Biologie Cellulaire"
+            },
+            {
+              "reference": "porter_orcid",
+              "type": "text",
+              "label": {
+                "fr": "Nº ORCID",
+                "en": "ORCID number"
+              },
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                },
+                {
+                  "pattern": "^\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dXx]$",
+                  "message": {
+                    "fr": "Format ORCID invalide (ex: 0000-0002-1825-0097 ou 0000-0002-1825-009X)",
+                    "en": "ORCID invalid (e.g.: 0000-0002-1825-0097 or 0000-0002-1825-009X)"
+                  }
+                }
+              ],
+              "col": "col-md-6",
+              "defaultValue": "0000-0002-4567-8910"
+            },
+            {
+              "reference": "emptyall",
+              "type": "button",
+              "label": {
+                "fr": "Vider les champs du responsable",
+                "en": "Clear fields of project manager "
+              },
+              "col": "col-md-6",
+              "action": "emptyfields",
+              "roles": ["ROLE_RESEARCHER"]
+            },
+            {
+              "type": "repeater",
+              "reference": "publication_porters",
+              "label": {
+                "fr": "Principales publications pertinentes",
+                "en": "Key relevant publications"
+              },
+              "itemLabel": {
+                "fr": "Ajouter une publication",
+                "en": "Add a post"
+              },
+              "fields": [
+                {
+                  "reference": "porter_doi",
+                  "type": "text",
+                  "autoFillFromDoi": true,
+                  "label": {
+                    "fr": "DOI",
+                    "en": "DOI"
+                  },
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-4"
+                },
+                {
+                  "reference": "porter_doi_name",
+                  "type": "text",
+                  "label": {
+                    "fr": "Nom de publication",
+                    "en": "Publication name"
+                  },
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-8"
+                },
+                {
+                  "reference": "porter_doi_author",
+                  "type": "text",
+                  "label": {
+                    "fr": "Auteurs de la publication",
+                    "en": "Authors of the publication"
+                  },
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-6"
+                },
+                {
+                  "reference": "porter_doi_journal",
+                  "type": "text",
+                  "label": {
+                    "fr": "Journal",
+                    "en": "Newspaper"
+                  },
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference": "members_team",
+          "label": {
+            "fr": "Membres de l'Équipe participant au projet",
+            "en": "Team members involved in the project"
+          },
+          "fields": [
+            {
+              "type": "repeater",
+              "reference": "members_team_info",
+              "label": {
+                "fr": "Informations sur les membres de l'équipe",
+                "en": "Team members' information"
+              },
+              "itemLabel": {
+                "fr": "Ajouter d'autres membres de l'équipe",
+                "en": "Add more team members"
+              },
+              "fields": [
+                {
+                  "type": "text",
+                  "label": {
+                    "fr": "Nom",
+                    "en": "Last name"
+                  },
+                  "reference": "membre_lastname",
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    },
+                    {
+                      "pattern": "^[A-Za-zÀ-ÖØ-öø-ÿ\\s-]+$",
+                      "message": {
+                        "fr": "Les caractères spéciaux (&:!.'@$*<>§…) sont interdits",
+                        "en": "Special characters (&:!.'@$*<>§…) are not allowed"
+                      }
+                    },
+                    {
+                      "pattern": "^(?=.{2,50}$)(?=(?:.*[A-Za-zÀ-ÖØ-öø-ÿ]){2,}).*$",
+                      "message": {
+                        "fr": "Le nom doit contenir entre 2 et 50 lettres",
+                        "en": "Last name must be between 2 and 50 letters "
+                      }
+                    }
+                  ],
+                  "col": "col-md-4"
+                },
+                {
+                  "type": "text",
+                  "label": {
+                    "fr": "Prénom",
+                    "en": "First name"
+                  },
+                  "reference": "membre_firstname",
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    },
+                    {
+                      "pattern": "^[A-Za-zÀ-ÖØ-öø-ÿ\\s-]+$",
+                      "message": {
+                        "fr": "Les caractères spéciaux (&:!.'@$*<>§…) sont interdits",
+                        "en": "Special characters (&:!.'@$*<>§…) are not allowed"
+                      }
+                    },
+                    {
+                      "pattern": "^(?=.{2,50}$)(?=(?:.*[A-Za-zÀ-ÖØ-öø-ÿ]){2,}).*$",
+                      "message": {
+                        "fr": "Le prénom doit contenir entre 2 et 50 lettres",
+                        "en": "First name must be between 2 and 50 letters"
+                      }
+                    }
+                  ],
+                  "col": "col-md-4"
+                },
+                {
+                  "type": "text",
+                  "label": {
+                    "fr": "Fonction",
+                    "en": "Position"
+                  },
+                  "reference": "membre_function",
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-4"
+                },
+                {
+                  "type": "text",
+                  "label": {
+                    "fr": "Mission dans l'étude",
+                    "en": "Role in the study"
+                  },
+                  "reference": "membre_mission",
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-6"
+                },
+                {
+                  "type": "text",
+                  "label": {
+                    "fr": "Adresse professionnelle",
+                    "en": "Professional address"
+                  },
+                  "reference": "membre_adress",
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-6"
+                },
+                {
+                  "type": "tel",
+                  "label": {
+                    "fr": "Téléphone professionnel",
+                    "en": "Professional phone"
+                  },
+                  "reference": "membre_phone",
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-4"
+                },
+                {
+                  "type": "email",
+                  "label": {
+                    "fr": "Email professionnel",
+                    "en": "Professional email"
+                  },
+                  "reference": "membre_email",
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    },
+                    {
+                      "type": "email",
+                      "message": {
+                        "fr": "Format d’email invalide",
+                        "en": "Invalid Email format"
+                      }
+                    }
+                  ],
+                  "col": "col-md-4"
+                },
+                {
+                  "type": "text",
+                  "label": {
+                    "fr": "Employeur",
+                    "en": "Employer"
+                  },
+                  "reference": "membre_institution",
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-4"
+                },
+                {
+                  "type": "text",
+                  "label": {
+                    "fr": "Laboratoire",
+                    "en": "Laboratory"
+                  },
+                  "reference": "membre_laboratory",
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-4"
+                },
+                {
+                  "type": "text",
+                  "label": {
+                    "fr": "Nº ORCID",
+                    "en": "ORCID number"
+                  },
+                  "reference": "membre_orcid",
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    },
+                    {
+                      "pattern": "^\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dXx]$",
+                      "message": {
+                        "fr": "Format ORCID invalide (ex: 0000-0002-1825-0097 ou 0000-0002-1825-009X)",
+                        "en": "ORCID invalid (e.g.: 0000-0002-1825-0097 or 0000-0002-1825-009X)"
+                      }
+                    }
+                  ],
+                  "col": "col-md-4"
+                }
+              ]
+            },
+            {
+              "type": "repeater",
+              "label": {
+                "fr": "Principales publications pertinentes de l'équipe",
+                "en": "Key relevant publications from the team"
+              },
+              "itemLabel": {
+                "fr": "Ajouter une publication",
+                "en": "Add a post"
+              },
+              "reference": "members_team_publication",
+              "fields": [
+                {
+                  "type": "text",
+                  "label": {
+                    "fr": "DOI",
+                    "en": "DOI"
+                  },
+                  "reference": "membre_doi",
+                  "autoFillFromDoi": true,
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-6"
+                },
+                {
+                  "type": "text",
+                  "label": {
+                    "fr": "Nom de publication",
+                    "en": "Publication name"
+                  },
+                  "reference": "member_doi_name",
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-6"
+                },
+                {
+                  "reference": "member_doi_author",
+                  "type": "text",
+                  "label": {
+                    "fr": "Auteurs de la publication",
+                    "en": "Authors of the publication"
+                  },
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-6"
+                },
+                {
+                  "reference": "member_doi_journal",
+                  "type": "text",
+                  "label": {
+                    "fr": "Journal",
+                    "en": "Newspaper"
+                  },
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": "project_",
+      "type": "collapse",
+      "label": {
+        "fr": "Le projet",
+        "en": "The project"
+      },
+      "panels": [
+        {
+          "reference": "general_information",
+          "label": {
+            "fr": "Informations générales",
+            "en": "General informations"
+          },
+          "fields": [
+            {
+              "type": "textarea",
+              "label": {
+                "fr": "Résumé du projet (contexte, rationnel, méthode, critères d'évaluation, résultats attendus…)",
+                "en": "Project summary (context, logic, methods, evaluation criteria, expected results, etc.)"
+              },
+              "reference": "project_resume",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12"
+            },
+            {
+              "type": "textarea",
+              "label": {
+                "fr": "Résumé public (à destination des participants)",
+                "en": "Public summary (for participants)"
+              },
+              "reference": "project_synthese",
+              "tooltip": {
+                "fr": "<div><p>Eléments attendus :</p><ul><li>Type de projet (données uniquement ou biobanque)</li><li>Contexte résumé de l'étude</li><li>Objectifs résumés de l'étude</li><li>Méthodes résumées de l'étude</li><li>Perspectives résumées de l'étude</li></ul></div>",
+                "en": "<div><p>Expected elements:</p><ul><li>Project type (data only or biobank)</li><li>Study context summary</li><li>Study objectives summary</li><li>Study methods summary</li><li>Study perspectives summary</li></ul></div>"
+              },
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12"
+            },
+            {
+              "type": "textarea",
+              "label": {
+                "fr": "Objectif principal",
+                "en": "Main objective"
+              },
+              "reference": "project_object_principal",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12"
+            },
+            {
+              "type": "textarea",
+              "label": {
+                "fr": "Objectif(s) secondaire(s)",
+                "en": "Secondary objective(s)"
+              },
+              "reference": "project_object_secondary",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12"
+            },
+            {
+              "type": "select",
+              "label": {
+                "fr": "Thème(s)",
+                "en": "Themes"
+              },
+              "mode": "multiple",
+              "reference": "project_theme",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12",
+              "options": [
+                {
+                  "value": 1,
+                  "label": {
+                    "fr": "Maladies chroniques",
+                    "en": "Chronic diseases"
+                  }
+                },
+                {
+                  "value": 2,
+                  "label": {
+                    "fr": "Santé mentale",
+                    "en": "Mental health"
+                  }
+                },
+                {
+                  "value": 3,
+                  "label": {
+                    "fr": "Maladies infectieuses et épidémiologie",
+                    "en": "Infectious diseases and epidemiology"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "textarea",
+              "label": {
+                "fr": "Originalité du projet et impact potentiel des résultats attendus",
+                "en": "Originality of the project and potential impact of expected results"
+              },
+              "reference": "project_originility",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12"
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Valorisation(s) attendue(s) (publications, communications, …)",
+                "en": "Expected promotion(s) (publications, communications, etc.)"
+              },
+              "reference": "project_valuation",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12"
+            },
+            {
+              "type": "date",
+              "label": {
+                "fr": "Date de début prévisionnelle du projet",
+                "en": "Expected project start date"
+              },
+              "reference": "project_start_date",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6"
+            },
+            {
+              "type": "date",
+              "label": {
+                "fr": "Date de fin prévisionnelle du projet",
+                "en": "Expected project end date"
+              },
+              "reference": "project_end_date",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6"
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Budget du projet",
+                "en": "Project budget"
+              },
+              "reference": "project_budget",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6"
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Budget pour l'accès aux données",
+                "en": "Budget for data access"
+              },
+              "reference": "data_access_budget",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6"
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Sources de financement",
+                "en": "Funding sources"
+              },
+              "reference": "projet_funding",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": "population_studied",
+      "type": "collapse",
+      "label": {
+        "fr": "Population étudiée",
+        "en": "Studied population"
+      },
+      "panels": [
+        {
+          "reference": "population_general",
+          "label": {
+            "fr": "",
+            "en": ""
+          },
+          "fields": [
+            {
+              "type": "textarea",
+              "label": {
+                "fr": "Critères d'inclusions/exclusions ou définition de la population",
+                "en": "Inclusion/exclusion criteria or definition of the population"
+              },
+              "reference": "population_features",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12"
+            },
+            {
+              "type": "date",
+              "label": {
+                "fr": "Date de début de la période d'inclusion",
+                "en": "Start date of inclusion period"
+              },
+              "reference": "population_start_date",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6"
+            },
+            {
+              "type": "date",
+              "label": {
+                "fr": "Date de fin de la période d'inclusion",
+                "en": "End date of inclusion period"
+              },
+              "reference": "population_end_date",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": "expected_data",
+      "type": "collapse",
+      "label": {
+        "fr": "Données attendues",
+        "en": "Expected data"
+      },
+      "panels": [
+        {
+          "reference": "expected_data_info",
+          "fields": [
+            {
+              "type": "title",
+              "label": {
+                "fr": "Variables d'intérêt",
+                "en": "Variables of interest"
+              },
+              "reference": "variables_interest_type",
+              "tooltip": {
+                "fr": "<div><p>Il vous est recommandé de consulter l’espace documentaire associé à votre demande (accessible depuis la page d’accueil du portail), ainsi que le site de la cohorte ou de la base de données sollicitée <strong class='changeLinKBD'>(veuillez sélectionner une base de données)</strong>, afin de vérifier la disponibilité éventuelle d’un catalogue de données. Le cas échéant, ce catalogue vous aidera à faciliter la sélection et la définition des variables d’intérêt.</p></div>",
+                "en": "<div><p>You are advised to consult the documentation space associated with your request (accessible from the portal’s home page), as well as the website of the cohort or database you are requesting <strong class='changeLinKBD'>(please select a database)</strong>, to check whether a data catalogue is available. If so, this catalogue will help you facilitate the selection and definition of your variables of interest.</p></div>"
+              },
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12"
+            },
+            {
+              "type": "file",
+              "label": {
+                "fr": "Fichier à déposer",
+                "en": "File to upload"
+              },
+              "reference": "variables_interest_file",
+              "rules": [],
+              "col": "col-md-12"
+            },
+            {
+              "type": "select",
+              "label": {
+                "fr": "Catégorie(s) des données d’intérêts",
+                "en": "Category of data of interest"
+              },
+              "reference": "variables_interest_input",
+              "mode": "multiple",
+              "rules": [],
+              "col": "col-md-12",
+              "options": [
+                {
+                  "label": {
+                    "fr": "Catégorie A",
+                    "en": "Category A"
+                  },
+                  "value": 1
+                },
+                {
+                  "label": {
+                    "fr": "Catégorie B",
+                    "en": "Category B"
+                  },
+                  "value": 2
+                },
+                {
+                  "label": {
+                    "fr": "Catégorie C",
+                    "en": "Category C"
+                  },
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Précisions éventuelles à apporter",
+                "en": "Any details to be provided"
+              },
+              "reference": "variables_interest_details",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6"
+            },
+            {
+              "type": "textarea",
+              "label": {
+                "fr": "Justification de la pertinence des catégories de données demandées",
+                "en": "Justification of the relevance of the requested data categories"
+              },
+              "reference": "justification_data_category",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12"
+            },
+            {
+              "type": "radio",
+              "label": {
+                "fr": "Appariement de données personnelles (dans le cadre du projet et à l’initiative du porteur du projet)",
+                "en": "Matching of personal data (within the framework of the project and at the initiative of the project sponsor)"
+              },
+              "reference": "data_matching",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12",
+              "options": [
+                {
+                  "label": {
+                    "fr": "Oui",
+                    "en": "Yes"
+                  },
+                  "value": true
+                },
+                {
+                  "label": {
+                    "fr": "Non",
+                    "en": "No"
+                  },
+                  "value": "false"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Appariement avec quelle(s) base(s) ?",
+                "en": "Which database(s) to match with?"
+              },
+              "reference": "data_matching_base",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12",
+              "displayCondition": [
+                {
+                  "field": "data_matching",
+                  "operator": "==",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "type": "radio",
+              "label": {
+                "fr": "Demande d’échantillon(s) biologique(s) ?",
+                "en": "Request for biological sample(s)?"
+              },
+              "reference": "request_samples",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12",
+              "options": [
+                {
+                  "label": {
+                    "fr": "Oui",
+                    "en": "Yes"
+                  },
+                  "value": true
+                },
+                {
+                  "label": {
+                    "fr": "Non",
+                    "en": "No"
+                  },
+                  "value": "false"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Type(s) d’échantillon(s) souhaité(s) ?",
+                "en": "Which type(s) of sample(s) are requested?"
+              },
+              "reference": "request_samples_type",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12",
+              "displayCondition": [
+                {
+                  "field": "request_samples",
+                  "operator": "==",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "type": "title",
+              "label": {
+                "fr": "Vous allez être contacté(e) par l'équipe responsable des données pour vous communiquer la démarche adaptée",
+                "en": "You will be contacted by the team responsible for data to communicate the appropriate procedure to you."
+              },
+              "reference": "request_samples_title",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12",
+              "displayCondition": [
+                {
+                  "field": "request_samples",
+                  "operator": "==",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": "legal_admin",
+      "type": "collapse",
+      "label": {
+        "fr": "Juridique / Administratif",
+        "en": "Legal / Admin"
+      },
+      "panels": [
+        {
+          "reference": "legal_admin_vars",
+          "label": {
+            "fr": "",
+            "en": ""
+          },
+          "fields": [
+            {
+              "type": "radio",
+              "label": {
+                "fr": "Demande de variables directement nominatives",
+                "en": "Request for directly identifiable variables"
+              },
+              "reference": "const_identification",
+              "tooltip": {
+                "fr": "<div style='display: flex; gap: 20px;'><div style='flex: 1; border-right: 1px solid #ccc; padding-right: 10px;'><p><strong>Directement nominatives :</strong> Une donnée personnelle est toute information se rapportant à une personne physique identifiée ou identifiable. Une personne est considérée comme identifiée lorsque son identité est connue, par exemple, par la présence de son nom et prénom dans un fichier. <br/><a href='https://www.cnil.fr/fr/definition/donnee-personnelle' target='_blank' rel='noopener noreferrer'>Source : CNIL</a></p></div><div style='flex: 1; padding-left: 10px;'><p><strong>Indirectement nominatives :</strong> Une personne physique peut être identifiée [...] indirectement (exemple : par un numéro de téléphone ou de plaque d’immatriculation, un identifiant tel que le numéro de sécurité sociale, une adresse postale ou courriel, mais aussi la voix ou l’image). <br/><a href='https://www.cnil.fr/fr/definition/donnee-personnelle' target='_blank' rel='noopener noreferrer'>Source : CNIL</a></p></div></div>",
+                "en": "<div style='display: flex; gap: 20px;'><div style='flex: 1; border-right: 1px solid #ccc; padding-right: 10px;'><p><strong>Directly identifiable:</strong> Personal data is any information relating to an identified or identifiable natural person. A person is considered identified when their identity is known, for example, by the presence of their full name in a file. <br/><a href='https://www.cnil.fr/fr/definition/donnee-personnelle' target='_blank' rel='noopener noreferrer'>Source: CNIL</a></p></div><div style='flex: 1; padding-left: 10px;'><p><strong>Indirectly identifiable:</strong> A natural person may be identified [...] indirectly (e.g., by a phone number, license plate number, an identifier such as a social security number, a postal or email address, or even their voice or image). <br/><a href='https://www.cnil.fr/fr/definition/donnee-personnelle' target='_blank' rel='noopener noreferrer'>Source: CNIL</a></p></div></div>"
+              },
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12",
+              "options": [
+                {
+                  "label": {
+                    "fr": "Oui",
+                    "en": "Yes"
+                  },
+                  "value": true
+                },
+                {
+                  "label": {
+                    "fr": "Non",
+                    "en": "No"
+                  },
+                  "value": "false"
+                }
+              ]
+            },
+            {
+              "type": "textarea",
+              "label": {
+                "fr": "Justification",
+                "en": "Justification"
+              },
+              "reference": "justif_legal_admin_vars_indirect",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12",
+              "displayCondition": [
+                {
+                  "field": "const_identification",
+                  "operator": "==",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference": "responsible_processing",
+          "label": {
+            "fr": "Responsable de traitement",
+            "en": "Responsable de traitement"
+          },
+          "fields": [
+            {
+              "type": "title",
+              "label": {
+                "fr": "Quel sera le responsable du traitement pour lequel vous demandez accès aux données ?",
+                "en": "Who will be the data controller for whom you are requesting access to the data?"
+              },
+              "reference": "responsible_processing_title_entity",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12"
+            },
+            {
+              "type": "select",
+              "label": {
+                "fr": "Nom de l'entité",
+                "en": "Entity name"
+              },
+              "reference": "responsible_processing_name",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6",
+              "options": [
+                {
+                  "value": 1,
+                  "label": "Entity 1"
+                },
+                {
+                  "value": 2,
+                  "label": "Entity 2"
+                },
+                {
+                  "value": "autre",
+                  "label": "Entity 3"
+                }
+              ]
+            },
+            {
+              "type": "hidden",
+              "label": {
+                "fr": "",
+                "en": ""
+              },
+              "reference": "responsible_processing_name_hidden",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6"
+            },
+            {
+              "reference": "infooooo",
+              "type": "buttonModal",
+              "label": {
+                "fr": "Aide aux formalités",
+                "en": "Help with formalities"
+              },
+              "modalContent": "Merci de compléter votre demande pour utiliser cette fonction",
+              "alwaysVisibleContent1": {
+                "fr": "Vous vous apprêtez à formuler une demande d’accès à des données de santé personnelles à des fins de recherche d'études ou d'évaluation dans le domaine de la santé. S’agissant d’une réutilisation de données existantes, il ne s’agit pas a priori d’une recherche impliquant la personne humaine (RIPH).<br/><br/>En préambule, vous devez vous assurer que les données demandées sont pertinentes et non excessives au regard de vos objectifs et notamment que des données anonymes ne peuvent suffire et que les données demandées sont toutes nécessaires à vos analyses.<br/><br/>Dans votre situation deux situations sont a priori possibles :<br/>- Soit votre traitement est conforme à la Méthodologie de Référence 004. « La méthodologie de référence MR-004 encadre les traitements de données à caractère personnel à des fins d’étude, d'évaluation ou recherche n’impliquant pas la personne humaine. Il s’agit plus précisément des études ne répondant pas à la définition d’une recherche impliquant la personne humaine, en particulier les études portant sur la réutilisation de données. La recherche doit présenter un caractère d’intérêt public. ». L'organisation responsable de traitement de votre étude doit avoir fait au préalable une déclaration unique de conformité à la MR 004 (en ligne sur le site de la CNIL) et bien entendu votre étude doit respecter les exigences du référentiel (MR OO4 CNIL).<br/>- Soit vous devez effectuer une demande d’autorisation de traitement auprès de la CNIL pour réaliser votre projet.",
+                "en": "You are about to submit a request to access personal health data for research, study, or evaluation purposes. Since this involves reusing existing data, it is not considered research involving human subjects (RIPH).<br/><br/>Before proceeding, you must ensure that the requested data are relevant and not excessive with respect to your goals, and in particular that anonymous data would not be sufficient and that all requested data are strictly necessary for your analyses.<br/><br/>Two situations are possible:<br/>- Either your processing complies with Reference Methodology MR-004. “Reference Methodology MR-004 covers the processing of personal data for study, evaluation, or research purposes that do not involve human subjects. It applies specifically to studies that reuse existing data and do not meet the definition of research involving human subjects. The research must serve a public interest objective.” The organization responsible for your study must have already filed a single declaration of compliance with MR-004 (on CNIL’s website) and naturally your study must follow the requirements of the MR-004 framework.<br/>- Or you must submit a request for authorization to process data to the CNIL in order to carry out your project."
+              },
+              "alwaysVisibleContent2": {
+                "fr": "<p>Vous devez impérativement veiller&nbsp;:</p><ul><li>À ce que les données demandées soient pertinentes et limitées à celles requises pour votre protocole et les analyses prévues.</li><li>À ce que la durée de conservation des données n’excède pas deux ans après la dernière publication des résultats de vos travaux.</li><li>À ce que soient mises en place toutes les mesures organisationnelles et techniques appropriées pour garantir la sécurité des données notamment en matière de confidentialité.</li><li>Et informer le Délégué à la Protection des Données (DPO) de votre organisation du traitement de données personnelles que vous envisagez et qui pourra veiller au respect de la réglementation en matière de protection des données à caractère personnel.</li><li>La réalisation d’une « Étude d’Impact » et l’inscription de votre traitement au registre des traitements de votre organisation sont obligatoires sous la responsabilité de votre Délégué à la Protection des Données.</li></ul><p><strong>Astuce&nbsp;:</strong> Une fois votre formulaire de demande complété, vous pouvez l’éditer sous la forme d’un PDF et l’adresser par mail à votre Délégué à la Protection des Données ce qui facilitera son information et son analyse.</p>",
+                "en": "<p>You must ensure the following:</p><ul><li>That the requested data are relevant and limited to what is necessary for your protocol and planned analyses.</li><li>That the retention period for the data does not exceed two years after the last publication of your research results.</li><li>That all appropriate organizational and technical measures are implemented to guarantee data security, particularly regarding confidentiality.</li><li>That you inform your organization’s Data Protection Officer (DPO) of the personal data processing you intend to perform so they can ensure compliance with data protection regulations.</li><li>That a Data Protection Impact Assessment (DPIA) is carried out and that your processing is registered in your organization’s data processing register, under the responsibility of your DPO.</li></ul><p><strong>Tip:</strong> Once your request form is completed, you can export it as a PDF and send it by email to your Data Protection Officer to facilitate their review and analysis.</p>"
+              },
+              "col": "col-md-6",
+              "dynamicContent": {
+                "standard": {
+                  "fr": "Merci de compléter votre demande pour utiliser cette fonction",
+                  "en": "Please complete your request to use this feature"
+                },
+                "privee": {
+                  "fr": "<div><p>En tant que structure privée vous devez vous assurer que les finalités de votre traitement poursuivent bien des objectifs d’intérêt public comme par exemple :</p><ul><li>garantir des normes élevées de qualité et de sécurité des soins</li><li>effectuer des recherches, études ou évaluations produisant de nouvelles connaissances</li><li>contribuer à la santé publique</li><li>mettre en œuvre une mission de service public</li></ul><p>Les traitements envisagés ne peuvent poursuivre un objectif commercial ou promotionnel.</p></div>",
+                  "en": "<div><p>As a private organization, you must ensure that the purposes of your processing genuinely pursue public interest objectives, such as:</p><ul><li>ensuring high standards of quality and safety in healthcare</li><li>conducting research, studies, or evaluations that produce new knowledge</li><li>contributing to public health</li><li>carrying out a public service mission</li></ul><p>The intended processing must not pursue commercial or promotional objectives.</p></div>"
+                }
+              },
+              "linkedField": "responsible_processing_statuts",
+              "conditionalExtraContent": [
+                {
+                  "linkedField": "data_matching",
+                  "conditions": {
+                    "true": {
+                      "fr": "Attention : Vous déclarez recourir à des appariements entre les données demandées et d’autres bases de données personnelles. Ce point est incompatible avec une MR 004 et nécessite une demande d’autorisation de traitement auprès de la CNIL.",
+                      "en": "Warning: You declare that you will match the requested data with other personal datasets. This is incompatible with MR004 and requires an authorization request to CNIL."
+                    }
+                  }
+                },
+                {
+                  "linkedField": "const_identification",
+                  "conditions": {
+                    "true": {
+                      "fr": "Le traitement de données directement identifiantes tel que vous l’envisagez est incompatible avec la MR 004. Vérifiez que vous avez vraiment besoin de ces données et si elles servent à apparier ces données avec d’autres ou répondent à des besoins de réidentification des personnes. Dans ce cas une demande d’autorisation de traitement s’impose. Sinon, modifiez votre demande.",
+                      "en": "The processing of directly identifiable data as you intend is incompatible with MR004. Verify whether you truly need these data and whether they are used for matching with other datasets or for re-identification purposes. In that case, an authorization request is mandatory. Otherwise, modify your request."
+                    }
+                  }
+                },
+                {
+                  "linkedField": "accommodation_tiers",
+                  "conditions": {
+                    "na": {
+                      "fr": "L’identification de l’hébergeur, la vérification de ses capacités organisationnelles et techniques et l’établissement d’un contrat sont impératifs tant pour la conformité à la MR 004 que pour une demande d’autorisation. Ce point est à clarifier avec votre Délégué à la Protection des Données ou votre service juridique avant toute décision de mise à disposition de données.",
+                      "en": "Identifying the data host, verifying their organizational and technical capacity, and establishing a contract are mandatory both for compliance with MR004 and for obtaining an authorization. This must be clarified with your Data Protection Officer or legal department before any decision to make data available."
+                    }
+                  }
+                }
+              ],
+              "roles": ["ROLE_RESEARCHER"]
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Autre entité",
+                "en": "Other entity"
+              },
+              "reference": "responsible_processing_name_other",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_name",
+                  "operator": "==",
+                  "value": "autre"
+                }
+              ],
+              "col": "col-md-3"
+            },
+            {
+              "type": "radio",
+              "label": {
+                "fr": "Statut",
+                "en": "Status"
+              },
+              "reference": "responsible_processing_statuts",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6",
+              "options": [
+                {
+                  "label": {
+                    "fr": "Public",
+                    "en": "Public"
+                  },
+                  "value": "publique"
+                },
+                {
+                  "label": {
+                    "fr": "Privé",
+                    "en": "Private"
+                  },
+                  "value": "privee"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Justification de l'intérêt public",
+                "en": "Justification for serving the public interest"
+              },
+              "reference": "project_porter_justifaction",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12",
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_statuts",
+                  "operator": "==",
+                  "value": "privee"
+                }
+              ]
+            },
+            {
+              "type": "radio",
+              "label": {
+                "fr": "Votre responsable de traitement est-il identique à un ou plusieurs des responsables de traitement de la cohorte/base de données sollicitée ?",
+                "en": "Is your data controller the same as one or more of the data controllers of the requested cohort/database?"
+              },
+              "reference": "responsible_processing_statut_identique_ou_differe",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-6",
+              "tooltip": {
+                "fr": "<div><p>Pour rappel, le(s) responsable(s) de traitement de la cohorte/base de données sollicitée est(sont) :<strong class='changeRespoBD'>(Veuillez sélectionner une base de données.)</strong></p></div>",
+                "en": "<div><p>For reference, the data controller(s) of the requested cohort/database is (are):<strong class='changeRespoBD'>(Please select a database.)</strong></p></div>"
+              },
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_statuts",
+                  "operator": "==",
+                  "value": "publique"
+                }
+              ],
+              "options": [
+                {
+                  "label": {
+                    "fr": "Oui",
+                    "en": "Yes"
+                  },
+                  "value": "Identique"
+                },
+                {
+                  "label": {
+                    "fr": "Non",
+                    "en": "No"
+                  },
+                  "value": "différent"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Adresse du siège",
+                "en": "Registered office address"
+              },
+              "reference": "responsable_processing_adress",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12",
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_statut_identique_ou_differe",
+                  "operator": "==",
+                  "value": "différent"
+                },
+                {
+                  "field": "responsible_processing_statuts",
+                  "operator": "==",
+                  "value": "publique"
+                }
+              ]
+            },
+            {
+              "type": "title",
+              "label": {
+                "fr": "Porteur de projet (si différent du responsable de traitement)",
+                "en": "Project sponsor (if different from the data controller)"
+              },
+              "reference": "responsible_processing_porteur_title",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_statut_identique_ou_differe",
+                  "operator": "==",
+                  "value": "différent"
+                },
+                {
+                  "field": "responsible_processing_statuts",
+                  "operator": "==",
+                  "value": "publique"
+                }
+              ],
+              "col": "col-md-12 subSection"
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Nom",
+                "en": "Last name"
+              },
+              "reference": "responsible_processing_porteur_lastname",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                },
+                {
+                  "pattern": "^[A-Za-zÀ-ÖØ-öø-ÿ\\s-]+$",
+                  "message": {
+                    "fr": "Les caractères spéciaux (&:!.'@$*<>§…) sont interdits",
+                    "en": "Special characters (&:!.'@$*<>§…) are not allowed"
+                  }
+                },
+                {
+                  "pattern": "^(?=.{2,50}$)(?=(?:.*[A-Za-zÀ-ÖØ-öø-ÿ]){2,}).*$",
+                  "message": {
+                    "fr": "Le nom doit contenir entre 2 et 50 lettres",
+                    "en": "Last name must be between 2 and 50 letters"
+                  }
+                }
+              ],
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_statut_identique_ou_differe",
+                  "operator": "==",
+                  "value": "différent"
+                },
+                {
+                  "field": "responsible_processing_statuts",
+                  "operator": "==",
+                  "value": "publique"
+                }
+              ],
+              "col": "col-md-3"
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Prénom",
+                "en": "First name"
+              },
+              "reference": "responsible_processing_porteur_firstname",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                },
+                {
+                  "pattern": "^[A-Za-zÀ-ÖØ-öø-ÿ\\s-]+$",
+                  "message": {
+                    "fr": "Les caractères spéciaux (&:!.'@$*<>§…) sont interdits",
+                    "en": "Special characters (&:!.'@$*<>§…) are not allowed"
+                  }
+                },
+                {
+                  "pattern": "^(?=.{2,50}$)(?=(?:.*[A-Za-zÀ-ÖØ-öø-ÿ]){2,}).*$",
+                  "message": {
+                    "fr": "Le prénom doit contenir entre 2 et 50 lettres",
+                    "en": "First name must be between 2 and 50 letters"
+                  }
+                }
+              ],
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_statut_identique_ou_differe",
+                  "operator": "==",
+                  "value": "différent"
+                },
+                {
+                  "field": "responsible_processing_statuts",
+                  "operator": "==",
+                  "value": "publique"
+                }
+              ],
+              "col": "col-md-3"
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Adresse du siège du porteur de projet (si différent du responsable de traitement)",
+                "en": "Address of the project owner's headquarters (if different from the data controller) "
+              },
+              "reference": "responsible_processing_adress",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_statut_identique_ou_differe",
+                  "operator": "==",
+                  "value": "différent"
+                },
+                {
+                  "field": "responsible_processing_statuts",
+                  "operator": "==",
+                  "value": "publique"
+                }
+              ],
+              "col": "col-md-12"
+            },
+            {
+              "type": "title",
+              "label": {
+                "fr": "Représentant administratif et sa fonction (si différent du porteur de projet)",
+                "en": "Administrative representative and their title (if different from the project sponsor)"
+              },
+              "reference": "responsible_processing_title",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_statut_identique_ou_differe",
+                  "operator": "==",
+                  "value": "différent"
+                },
+                {
+                  "field": "responsible_processing_statuts",
+                  "operator": "==",
+                  "value": "publique"
+                }
+              ],
+              "col": "col-md-12 subSection"
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Nom",
+                "en": "Last name"
+              },
+              "reference": "responsible_processing_lastname",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                },
+                {
+                  "pattern": "^[A-Za-zÀ-ÖØ-öø-ÿ\\s-]+$",
+                  "message": {
+                    "fr": "Les caractères spéciaux (&:!.'@$*<>§…) sont interdits",
+                    "en": "Special characters (&:!.'@$*<>§…) are not allowed"
+                  }
+                },
+                {
+                  "pattern": "^(?=.{2,50}$)(?=(?:.*[A-Za-zÀ-ÖØ-öø-ÿ]){2,}).*$",
+                  "message": {
+                    "fr": "Le nom doit contenir entre 2 et 50 lettres",
+                    "en": "Last name must be between 2 and 50 letters"
+                  }
+                }
+              ],
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_statut_identique_ou_differe",
+                  "operator": "==",
+                  "value": "différent"
+                },
+                {
+                  "field": "responsible_processing_statuts",
+                  "operator": "==",
+                  "value": "publique"
+                }
+              ],
+              "col": "col-md-3"
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Prénom",
+                "en": "First name"
+              },
+              "reference": "responsible_processing_firstname",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                },
+                {
+                  "pattern": "^[A-Za-zÀ-ÖØ-öø-ÿ\\s-]+$",
+                  "message": {
+                    "fr": "Les caractères spéciaux (&:!.'@$*<>§…) sont interdits",
+                    "en": "Special characters (&:!.'@$*<>§…) are not allowed"
+                  }
+                },
+                {
+                  "pattern": "^(?=.{2,50}$)(?=(?:.*[A-Za-zÀ-ÖØ-öø-ÿ]){2,}).*$",
+                  "message": {
+                    "fr": "Le prénom doit contenir entre 2 et 50 lettres",
+                    "en": "First name must be between 2 and 50 letters"
+                  }
+                }
+              ],
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_statut_identique_ou_differe",
+                  "operator": "==",
+                  "value": "différent"
+                },
+                {
+                  "field": "responsible_processing_statuts",
+                  "operator": "==",
+                  "value": "publique"
+                }
+              ],
+              "col": "col-md-3"
+            },
+            {
+              "type": "email",
+              "label": {
+                "fr": "Email professionnel",
+                "en": "Professional email"
+              },
+              "reference": "responsible_processing_email",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                },
+                {
+                  "type": "email",
+                  "message": {
+                    "fr": "Format d’email invalide",
+                    "en": "Invalid Email format"
+                  }
+                }
+              ],
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_statut_identique_ou_differe",
+                  "operator": "==",
+                  "value": "différent"
+                },
+                {
+                  "field": "responsible_processing_statuts",
+                  "operator": "==",
+                  "value": "publique"
+                }
+              ],
+              "col": "col-md-6"
+            },
+            {
+              "type": "title",
+              "label": {
+                "fr": "Délégué à la protection des données (DPD/DPO)",
+                "en": "Data Protection Officer (DPO)"
+              },
+              "reference": "responsible_processing_dpo_title",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_statut_identique_ou_differe",
+                  "operator": "==",
+                  "value": "différent"
+                },
+                {
+                  "field": "responsible_processing_statuts",
+                  "operator": "==",
+                  "value": "publique"
+                }
+              ],
+              "col": "col-md-12 subSection"
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Nom",
+                "en": "Last name"
+              },
+              "reference": "responsible_processing_dpo_lastname",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                },
+                {
+                  "pattern": "^[A-Za-zÀ-ÖØ-öø-ÿ\\s-]+$",
+                  "message": {
+                    "fr": "Les caractères spéciaux (&:!.'@$*<>§…) sont interdits",
+                    "en": "Special characters (&:!.'@$*<>§…) are not allowed"
+                  }
+                },
+                {
+                  "pattern": "^(?=.{2,50}$)(?=(?:.*[A-Za-zÀ-ÖØ-öø-ÿ]){2,}).*$",
+                  "message": {
+                    "fr": "Le nom doit contenir entre 2 et 50 lettres",
+                    "en": "Last name must be between 2 and 50 letters"
+                  }
+                }
+              ],
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_statut_identique_ou_differe",
+                  "operator": "==",
+                  "value": "différent"
+                },
+                {
+                  "field": "responsible_processing_statuts",
+                  "operator": "==",
+                  "value": "publique"
+                }
+              ],
+              "col": "col-md-3"
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Prénom",
+                "en": "First name"
+              },
+              "reference": "responsible_processing_dpo_firstname",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                },
+                {
+                  "pattern": "^[A-Za-zÀ-ÖØ-öø-ÿ\\s-]+$",
+                  "message": {
+                    "fr": "Les caractères spéciaux (&:!.'@$*<>§…) sont interdits",
+                    "en": "Special characters (&:!.'@$*<>§…) are not allowed"
+                  }
+                },
+                {
+                  "pattern": "^(?=.{2,50}$)(?=(?:.*[A-Za-zÀ-ÖØ-öø-ÿ]){2,}).*$",
+                  "message": {
+                    "fr": "Le prénom doit contenir entre 2 et 50 lettres",
+                    "en": "First name must be between 2 and 50 letters"
+                  }
+                }
+              ],
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_statut_identique_ou_differe",
+                  "operator": "==",
+                  "value": "différent"
+                },
+                {
+                  "field": "responsible_processing_statuts",
+                  "operator": "==",
+                  "value": "publique"
+                }
+              ],
+              "col": "col-md-3"
+            },
+            {
+              "type": "email",
+              "label": {
+                "fr": "Email professionnel",
+                "en": "Professional email"
+              },
+              "reference": "responsible_processing_dpo_email",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                },
+                {
+                  "type": "email",
+                  "message": {
+                    "fr": "Format d’email invalide",
+                    "en": "Invalid Email format"
+                  }
+                }
+              ],
+              "displayCondition": [
+                {
+                  "field": "responsible_processing_statut_identique_ou_differe",
+                  "operator": "==",
+                  "value": "différent"
+                },
+                {
+                  "field": "responsible_processing_statuts",
+                  "operator": "==",
+                  "value": "publique"
+                }
+              ],
+              "col": "col-md-6"
+            }
+          ]
+        },
+        {
+          "reference": "sub_contractors",
+          "label": {
+            "fr": "Sous-traitants ayant un accès aux données",
+            "en": "Third-party processors with data access"
+          },
+          "fields": [
+            {
+              "type": "radio",
+              "label": {
+                "fr": "Prévoyez-vous qu’un ou des sous-traitants accèdent aux données que vous demandez ?",
+                "en": "Do you anticipate that one or more processors will access the data you are requesting?"
+              },
+              "reference": "sous-traitant",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12",
+              "options": [
+                {
+                  "label": {
+                    "fr": "Oui",
+                    "en": "Yes"
+                  },
+                  "value": true
+                },
+                {
+                  "label": {
+                    "fr": "Non",
+                    "en": "No"
+                  },
+                  "value": "false"
+                }
+              ]
+            },
+            {
+              "type": "repeater",
+              "label": {
+                "fr": "",
+                "en": ""
+              },
+              "reference": "sous-traitant_info",
+              "itemLabel": {
+                "fr": "Ajouter un sous-traitant",
+                "en": "Add a subcontractor"
+              },
+              "displayCondition": [
+                {
+                  "field": "sous-traitant",
+                  "operator": "==",
+                  "value": true
+                }
+              ],
+              "fields": [
+                {
+                  "type": "select",
+                  "label": {
+                    "fr": "Nom de l'entité",
+                    "en": "Entity name"
+                  },
+                  "reference": "sub_contractors_name",
+                  "displayCondition": [
+                    {
+                      "field": "sous-traitant",
+                      "operator": "==",
+                      "value": true
+                    }
+                  ],
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-4",
+                  "options": [
+                    {
+                      "value": 1,
+                      "label": "Entity 1"
+                    },
+                    {
+                      "value": 2,
+                      "label": "Entity 2"
+                    },
+                    {
+                      "value": "autre",
+                      "label": "Entity 3"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "label": {
+                    "fr": "Autre entité",
+                    "en": "Other entity"
+                  },
+                  "reference": "sub_contractors_name_other",
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "displayCondition": [
+                    {
+                      "field": "sub_contractors_name_{index}",
+                      "operator": "==",
+                      "value": "autre"
+                    }
+                  ],
+                  "col": "col-md-3"
+                },
+                {
+                  "type": "hidden",
+                  "label": {
+                    "fr": "",
+                    "en": ""
+                  },
+                  "reference": "sub_contractors_name_hidden",
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-6"
+                },
+                {
+                  "type": "text",
+                  "label": {
+                    "fr": "Rôle",
+                    "en": "Role"
+                  },
+                  "reference": "sub_contractors_role",
+                  "displayCondition": [
+                    {
+                      "field": "sous-traitant",
+                      "operator": "==",
+                      "value": true
+                    }
+                  ],
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-4"
+                },
+                {
+                  "type": "text",
+                  "label": {
+                    "fr": "Adresse",
+                    "en": "Address"
+                  },
+                  "reference": "sub_contractors_adress",
+                  "displayCondition": [
+                    {
+                      "field": "sous-traitant",
+                      "operator": "==",
+                      "value": true
+                    }
+                  ],
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-4"
+                },
+                {
+                  "type": "title",
+                  "label": {
+                    "fr": "Responsable",
+                    "en": "Manager"
+                  },
+                  "reference": "sub_contractors_title",
+                  "displayCondition": [
+                    {
+                      "field": "sous-traitant",
+                      "operator": "==",
+                      "value": true
+                    }
+                  ],
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    }
+                  ],
+                  "col": "col-md-12 subSection"
+                },
+                {
+                  "type": "text",
+                  "label": {
+                    "fr": "Nom",
+                    "en": "Last name"
+                  },
+                  "reference": "sub_contractors_lastname",
+                  "displayCondition": [
+                    {
+                      "field": "sous-traitant",
+                      "operator": "==",
+                      "value": true
+                    }
+                  ],
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    },
+                    {
+                      "pattern": "^[A-Za-zÀ-ÖØ-öø-ÿ\\s-]+$",
+                      "message": {
+                        "fr": "Les caractères spéciaux (&:!.'@$*<>§…) sont interdits",
+                        "en": "Special characters (&:!.'@$*<>§…) are not allowed"
+                      }
+                    },
+                    {
+                      "pattern": "^(?=.{2,50}$)(?=(?:.*[A-Za-zÀ-ÖØ-öø-ÿ]){2,}).*$",
+                      "message": {
+                        "fr": "Le nom doit contenir entre 2 et 50 lettres",
+                        "en": "Last name must be between 2 and 50 letters"
+                      }
+                    }
+                  ],
+                  "col": "col-md-4"
+                },
+                {
+                  "type": "text",
+                  "label": {
+                    "fr": "Prénom",
+                    "en": "First name"
+                  },
+                  "reference": "sub_contractors_firstname",
+                  "displayCondition": [
+                    {
+                      "field": "sous-traitant",
+                      "operator": "==",
+                      "value": true
+                    }
+                  ],
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    },
+                    {
+                      "pattern": "^[A-Za-zÀ-ÖØ-öø-ÿ\\s-]+$",
+                      "message": {
+                        "fr": "Les caractères spéciaux (&:!.'@$*<>§…) sont interdits",
+                        "en": "Special characters (&:!.'@$*<>§…) are not allowed"
+                      }
+                    },
+                    {
+                      "pattern": "^(?=.{2,50}$)(?=(?:.*[A-Za-zÀ-ÖØ-öø-ÿ]){2,}).*$",
+                      "message": {
+                        "fr": "Le prénom doit contenir entre 2 et 50 lettres",
+                        "en": "First name must be between 2 and 50 letters"
+                      }
+                    }
+                  ],
+                  "col": "col-md-4"
+                },
+                {
+                  "type": "email",
+                  "label": {
+                    "fr": "Email professionnel",
+                    "en": "Professional email"
+                  },
+                  "reference": "sub_contractors_email",
+                  "displayCondition": [
+                    {
+                      "field": "sous-traitant",
+                      "operator": "==",
+                      "value": true
+                    }
+                  ],
+                  "rules": [
+                    {
+                      "required": false,
+                      "message": {
+                        "fr": "Champ obligatoire",
+                        "en": "Required field"
+                      }
+                    },
+                    {
+                      "type": "email",
+                      "message": {
+                        "fr": "Format d’email invalide",
+                        "en": "Invalid Email format"
+                      }
+                    }
+                  ],
+                  "col": "col-md-4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference": "accommodation",
+          "label": {
+            "fr": "Hébergement des données",
+            "en": "Data hosting"
+          },
+          "fields": [
+            {
+              "type": "title",
+              "label": {
+                "fr": "Où prévoyez-vous de stocker les données demandées ?",
+                "en": "Where do you plan to store the requested data?"
+              },
+              "reference": "responsible_processing_title_entity",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12"
+            },
+            {
+              "type": "radio",
+              "label": {
+                "fr": "Nature de l'hébergeur des données",
+                "en": "Nature of the data host"
+              },
+              "reference": "accommodation_tiers",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12",
+              "options": [
+                {
+                  "label": {
+                    "fr": "Système personnel ou proposé par l'entité responsable du traitement",
+                    "en": "Personal system or one proposed by the entity responsible for the processing."
+                  },
+                  "value": "entite"
+                },
+                {
+                  "label": {
+                    "fr": "France Cohortes",
+                    "en": "France Cohortes"
+                  },
+                  "value": "fc"
+                },
+                {
+                  "label": {
+                    "fr": "Tiers sous-traitant",
+                    "en": "Third-party subcontractor"
+                  },
+                  "value": "tiers"
+                },
+                {
+                  "label": {
+                    "fr": "Centre d'Accès Sécurisé aux Données (CASD)",
+                    "en": "Secure Data Access Center"
+                  },
+                  "value": "casd"
+                },
+                {
+                  "label": {
+                    "fr": "Ne sais pas",
+                    "en": "I don't know"
+                  },
+                  "value": "na"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Nom du tiers sous-traitant",
+                "en": "Name of the third-party subcontractor"
+              },
+              "reference": "tiers_entity_name",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-4",
+              "displayCondition": [
+                {
+                  "field": "accommodation_tiers",
+                  "operator": "==",
+                  "value": "tiers"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Adresse",
+                "en": "Address"
+              },
+              "reference": "tiers_entity_address",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-4",
+              "displayCondition": [
+                {
+                  "field": "accommodation_tiers",
+                  "operator": "==",
+                  "value": "tiers"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "label": {
+                "fr": "Lieu géographique de l'hébergement (pays)",
+                "en": "Geographic hosting location (country)"
+              },
+              "reference": "tiers_entity_geo",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-4",
+              "displayCondition": [
+                {
+                  "field": "accommodation_tiers",
+                  "operator": "==",
+                  "value": "tiers"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "reference": "data_conservation",
+          "label": {
+            "fr": "",
+            "en": ""
+          },
+          "fields": [
+            {
+              "type": "select",
+              "label": {
+                "fr": "Durée de conservation souhaitée",
+                "en": "Desired retention duration"
+              },
+              "reference": "data_conservation_duration",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-4",
+              "options": [
+                {
+                  "label": {
+                    "fr": "1 mois",
+                    "en": "1 month"
+                  },
+                  "value": "1"
+                },
+                {
+                  "label": {
+                    "fr": "2 mois",
+                    "en": "2 month"
+                  },
+                  "value": "2"
+                },
+                {
+                  "label": {
+                    "fr": "3 mois",
+                    "en": "3 month"
+                  },
+                  "value": "3"
+                },
+                {
+                  "label": {
+                    "fr": "4 mois",
+                    "en": "4 month"
+                  },
+                  "value": "4"
+                },
+                {
+                  "label": {
+                    "fr": "5 mois",
+                    "en": "5 month"
+                  },
+                  "value": "5"
+                },
+                {
+                  "label": {
+                    "fr": "6 mois",
+                    "en": "6 month"
+                  },
+                  "value": "6"
+                },
+                {
+                  "label": {
+                    "fr": "7 mois",
+                    "en": "7 month"
+                  },
+                  "value": "7"
+                },
+                {
+                  "label": {
+                    "fr": "8 mois",
+                    "en": "8 month"
+                  },
+                  "value": "8"
+                },
+                {
+                  "label": {
+                    "fr": "9 mois",
+                    "en": "9 month"
+                  },
+                  "value": "9"
+                },
+                {
+                  "label": {
+                    "fr": "10 mois",
+                    "en": "10 month"
+                  },
+                  "value": "10"
+                },
+                {
+                  "label": {
+                    "fr": "11 mois",
+                    "en": "11 month"
+                  },
+                  "value": "11"
+                },
+                {
+                  "label": {
+                    "fr": "12 mois",
+                    "en": "12 month"
+                  },
+                  "value": "12"
+                },
+                {
+                  "label": {
+                    "fr": "13 mois",
+                    "en": "13 month"
+                  },
+                  "value": "13"
+                },
+                {
+                  "label": {
+                    "fr": "14 mois",
+                    "en": "14 month"
+                  },
+                  "value": "14"
+                },
+                {
+                  "label": {
+                    "fr": "15 mois",
+                    "en": "15 month"
+                  },
+                  "value": "15"
+                },
+                {
+                  "label": {
+                    "fr": "16 mois",
+                    "en": "16 month"
+                  },
+                  "value": "16"
+                },
+                {
+                  "label": {
+                    "fr": "17 mois",
+                    "en": "17 month"
+                  },
+                  "value": "17"
+                },
+                {
+                  "label": {
+                    "fr": "18 mois",
+                    "en": "18 month"
+                  },
+                  "value": "18"
+                },
+                {
+                  "label": {
+                    "fr": "19 mois",
+                    "en": "19 month"
+                  },
+                  "value": "19"
+                },
+                {
+                  "label": {
+                    "fr": "20 mois",
+                    "en": "20 month"
+                  },
+                  "value": "20"
+                },
+                {
+                  "label": {
+                    "fr": "21 mois",
+                    "en": "21 month"
+                  },
+                  "value": "21"
+                },
+                {
+                  "label": {
+                    "fr": "22 mois",
+                    "en": "22 month"
+                  },
+                  "value": "22"
+                },
+                {
+                  "label": {
+                    "fr": "23 mois",
+                    "en": "23 month"
+                  },
+                  "value": "23"
+                },
+                {
+                  "label": {
+                    "fr": "24 mois",
+                    "en": "24 month"
+                  },
+                  "value": "24"
+                },
+                {
+                  "label": {
+                    "fr": "25 mois",
+                    "en": "25 month"
+                  },
+                  "value": "25"
+                },
+                {
+                  "label": {
+                    "fr": "26 mois",
+                    "en": "26 month"
+                  },
+                  "value": "26"
+                },
+                {
+                  "label": {
+                    "fr": "27 mois",
+                    "en": "27 month"
+                  },
+                  "value": "27"
+                },
+                {
+                  "label": {
+                    "fr": "28 mois",
+                    "en": "28 month"
+                  },
+                  "value": "28"
+                },
+                {
+                  "label": {
+                    "fr": "29 mois",
+                    "en": "29 month"
+                  },
+                  "value": "29"
+                },
+                {
+                  "label": {
+                    "fr": "30 mois",
+                    "en": "30 month"
+                  },
+                  "value": "30"
+                },
+                {
+                  "label": {
+                    "fr": "31 mois",
+                    "en": "31 month"
+                  },
+                  "value": "31"
+                },
+                {
+                  "label": {
+                    "fr": "32 mois",
+                    "en": "32 month"
+                  },
+                  "value": "32"
+                },
+                {
+                  "label": {
+                    "fr": "33 mois",
+                    "en": "33 month"
+                  },
+                  "value": "33"
+                },
+                {
+                  "label": {
+                    "fr": "34 mois",
+                    "en": "34 month"
+                  },
+                  "value": "34"
+                },
+                {
+                  "label": {
+                    "fr": "35 mois",
+                    "en": "35 month"
+                  },
+                  "value": "35"
+                },
+                {
+                  "label": {
+                    "fr": "36 mois",
+                    "en": "36 month"
+                  },
+                  "value": "36"
+                }
+              ]
+            },
+            {
+              "type": "radio",
+              "label": {
+                "fr": "Nature des formalités préalables CNIL du projet",
+                "en": "Nature of CNIL prior formalities for the project"
+              },
+              "reference": "data_conservation_cnil",
+              "rules": [
+                {
+                  "required": false,
+                  "message": {
+                    "fr": "Champ obligatoire",
+                    "en": "Required field"
+                  }
+                }
+              ],
+              "col": "col-md-12",
+              "options": [
+                {
+                  "label": {
+                    "fr": "Autorisation de traitement",
+                    "en": "Authorization for processing"
+                  },
+                  "value": "autorisation"
+                },
+                {
+                  "label": {
+                    "fr": "Méthodologie de référence",
+                    "en": "Reference methodology"
+                  },
+                  "value": "mr",
+                  "subField": {
+                    "type": "text",
+                    "label": {
+                      "fr": "",
+                      "en": ""
+                    },
+                    "reference": "data_conservation_cnil_reference",
+                    "placeholder": "MR-00x",
+                    "rules": [
+                      {
+                        "required": false,
+                        "message": {
+                          "fr": "Champ obligatoire",
+                          "en": "Required field"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "label": {
+                    "fr": "Dispensé",
+                    "en": "Dispensed"
+                  },
+                  "value": "dispense"
+                },
+                {
+                  "label": {
+                    "fr": "Ne sais pas",
+                    "en": "I don't know"
+                  },
+                  "value": "na"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

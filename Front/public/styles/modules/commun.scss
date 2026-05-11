@@ -1,0 +1,244 @@
+@mixin responsive-title-style {
+  flex-direction: column;
+  margin-bottom: 20px;
+
+  button {
+    width: fit-content;
+    align-self: end;
+  }
+}
+
+.main-title {
+  @media (max-width: 767px) {
+    @include responsive-title-style;
+  }
+
+  &.title-long {
+    @media (max-width: 991px) {
+      @include responsive-title-style;
+    }
+  }
+}
+
+.scroll-top-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #444;
+  color: white;
+  z-index: 1000;
+}
+
+.standard-title {
+  display: inline-block;
+  font-size: pxtoem(28);
+  line-height: pxtoem(30, 28);
+  font-weight: 600;
+  padding: 0;
+  margin: 0 0 pxtoem(30, 28);
+  position: relative;
+  color: $color-text-blue;
+  z-index: 1;
+
+  &--center {
+    display: inline-flex;
+    flex-direction: column;
+  }
+}
+
+.text-muted {
+  color: #888;
+  font-style: italic;
+}
+
+.filet {
+  margin-top: 10px;
+  width: calc(100% + 10px);
+  height: 3px;
+  background: $color-text-blue;
+  display: block;
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: $color-text-blue;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &--horizantal {
+    height: 100%;
+    width: 3px;
+    margin: 0;
+
+    &::after {
+      top: inherit;
+      right: inherit;
+      bottom: 0;
+      left: -100%;
+      transform: translate(0, 0);
+    }
+  }
+}
+
+.backgroundFresh {
+  position: relative;
+
+}
+
+.removeBlocSeparator {
+  height: 2px;
+  background: #4d7ab7;
+  width: 100%;
+  margin: 10px 0;
+}
+
+.dividerCustom {
+  margin: 5px 0;
+
+  &:before,
+  &:after {
+    background: #5099ff;
+  }
+}
+
+.admincard {
+  display: none;
+}
+
+.cohorte-card {
+
+  .ant-card-body {
+    height: 100%;
+    padding: 5px 10px 10px !important;
+
+    .cohorte-card-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+  }
+
+  .btn-icon-cohorte {
+    height: 35px !important;
+    width: 35px !important;
+    min-width: 35px !important;
+  }
+
+  &__acronym {
+    font-size: pxtoem(12);
+    color: #123c77;
+  }
+}
+
+.multi-line-truncate {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.ant-picker-time-panel {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .standard-title {
+    font-size: pxtoem(20);
+    line-height: pxtoem(24, 20);
+    margin: 0 0 pxtoem(20, 20);
+    padding-left: pxtoem(15, 20);
+  }
+}
+
+/** Style for mobile table **/
+.table-standard {
+  &.mobile-view {
+    .ant-table-thead {
+      display: none;
+    }
+
+    td {
+      border: 0 !important;
+    }
+
+    .ant-table-tbody {
+      >tr {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        border: 1px solid #f0f0f0;
+        border-radius: 10px;
+        padding: 10px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+        .mobile-actions-container {
+          position: absolute;
+          top: 50%;
+          right: 12px;
+          transform: translateY(-50%);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        &:first-child {
+          display: none;
+        }
+
+        >td {
+          position: initial;
+          display: flex;
+          justify-content: space-between;
+          padding: 6px 0;
+          border: none;
+
+          &::before {
+            content: attr(data-label);
+            font-weight: bold;
+            color: #555;
+          }
+
+          &:last-child {
+            border: none;
+
+            &::before {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+.tooltip-doc-link {
+  color: white;
+  text-decoration: underline;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.25s ease-in-out;
+}
+.tooltip-doc-link:hover {
+  color: #91caff;
+  text-decoration: underline;
+}
+
+.tooltip-doc-icon {
+  font-size: 16px;
+}

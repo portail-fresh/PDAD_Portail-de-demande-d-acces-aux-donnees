@@ -1,0 +1,32 @@
+/*** CSS IMPORT All CSS ***/
+@import 'variables.scss';
+@import 'function.scss';
+@import 'base.scss';
+@import 'global.scss';
+
+
+/*** CSS IMPORT Modules ***/
+@import './modules/loader.scss';
+@import './modules/header.scss';
+@import './modules/footer.scss';
+
+@import './modules/notFound.scss';
+
+@import './modules/commun.scss';
+
+@import './modules/button.scss';
+@import './modules/modal.scss';
+@import './modules/tags.scss';
+
+@import './modules/requestForm.scss';
+@import './modules/stepsCard.scss';
+@import './modules/gestionCard.scss';
+@import './modules/messagerie.scss';
+@import './modules/authBloc.scss';
+@import './modules/filtre.scss';
+@import './modules/detailsCohorte.scss';
+@import './modules/bubbleTabs.scss';
+@import './modules/finalAvis.scss';
+@import './modules/activationCompte.scss';
+@import './modules/stepCard.scss';
+@import './modules/cookie-banner.scss';

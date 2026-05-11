@@ -1,0 +1,29 @@
+
+###> symfony/framework-bundle ###
+/.env.local
+#/config/bundles.php
+/symfony.lock
+#/config/packages/debug.yaml
+/.env
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/config/secrets
+# /public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+/.idea
+.idea/
+/.idea/workspace.xml
+/.idea/php.xml
+###> lexik/jwt-authentication-bundle ###
+/config/jwt/*.pem
+###< lexik/jwt-authentication-bundle ###
+.gitlab-ci.yml
+###> symfony/webpack-encore-bundle ###
+/node_modules/
+/public/build/
+npm-debug.log
+yarn-error.log
+###< symfony/webpack-encore-bundle ###

@@ -1,0 +1,52 @@
+.notfound-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(to right, #9d9ba1, #f8f8f8);
+  padding: 20px;
+  text-align: center;
+}
+
+.notfound-content {
+  max-width: 600px;
+  background: white;
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 1s ease-in-out;
+}
+
+.notfound-image {
+  margin-bottom: 30px;
+  max-width: 100%;
+  height: auto;
+}
+
+.notfound-title {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.notfound-text {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.notfound-button {
+  background-color: #654ea3;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.notfound-button:hover {
+  background-color: #573b94;
+}
+

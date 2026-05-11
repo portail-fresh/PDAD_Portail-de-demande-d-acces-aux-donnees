@@ -1,0 +1,112 @@
+.activation-container {
+  min-height: 100vh;
+  background: #f9fafa;
+}
+
+.activation-box {
+  background: #fff;
+  border-radius: 16px;
+  max-width: pxtoem(520);
+  padding: 40px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease-in-out;
+  animation: fadeIn 0.6s ease-out;
+}
+
+
+
+.activation-button {
+  background-color: #351f65;
+  color: #fff;
+  border-color: #452c63;
+  font-weight: 500;
+  font-size: 16px;
+  padding: 10px 30px;
+  border-radius: 8px;
+  transition: 0.3s ease-in-out;
+
+  &:hover {
+    background-color: #341d4a;
+    border-color: #341d4a;
+    box-shadow: 0 0 12px rgba(69, 44, 99, 0.3);
+  }
+}
+
+.animated-title {
+  font-weight: 700;
+  color: #452c63;
+  animation: popIn 0.4s ease-out;
+}
+
+.success-animation {
+  animation: zoomIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+.signup-success-container {
+  min-height: 100vh;
+  background: #f9fafa;
+  padding: 2rem;
+}
+
+.signup-success-box {
+  background: #fff;
+  padding: 3rem 2rem;
+  border-radius: 16px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

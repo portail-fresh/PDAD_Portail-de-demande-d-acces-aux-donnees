@@ -1,0 +1,32 @@
+.gestionCard {
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  &:hover,
+  &:focus {
+    .gestionCard__arrow {
+      transform: translateX(6px);
+    }
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  &__desc {
+    color: $color-textLight;
+    margin-bottom: pxtoem(20, 17);
+  }
+
+  &__arrow {
+    font-size: pxtoem(25);
+    color: $color-primary;
+    position: absolute;
+    bottom: pxtoem(5, 25);
+    right: pxtoem(20, 25);
+    transition: transform 0.3s ease;
+  }
+}

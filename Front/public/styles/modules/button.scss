@@ -1,0 +1,45 @@
+/* button actions*/
+/* General action button style */
+.action-button {
+  font-size: pxtoem(18);
+  padding: pxtoem(5, 18);
+  transition: all 0.3s ease;
+  color: $color-text-blue;
+
+  &.green {
+    color: #28a745;
+  }
+
+  &.blue {
+    color: #0072b1;
+  }
+
+  &.orange {
+    color: #ff8c00;
+  }
+
+  &:hover {
+    background-color: #f0f0f0;
+    transform: scale(1.1);
+    color: #351f65;
+  }
+}
+
+/////////
+/// btn evale
+.decision-btn {
+  font-size: pxtoem(40);
+  margin: 0;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.2s ease;
+  color: #666;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+
+
+////////////
+//// btn ajout

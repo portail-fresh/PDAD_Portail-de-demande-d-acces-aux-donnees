@@ -1,0 +1,56 @@
+.note-html {
+  white-space: pre-wrap; 
+  word-break: break-word; 
+
+  p {
+    margin-bottom: 0.5rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  th,
+  td {
+    border: 1px solid #dee2e6;
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f8f9fa;
+  }
+}
+
+
+
+.decision-card {
+  border-radius: 14px;
+  background: #fff;
+}
+
+.decision-date {
+  font-size: 16px;
+  color: #5a5a5a;
+}
+
+.formatted-note {
+  line-height: 1.6;
+  font-size: 15px;
+  color: #2c2c2c;
+}
+
+.standard-title {
+  font-weight: 700;
+  font-size: 20px !important;
+  color: #351f65;
+}
+
+
+
+

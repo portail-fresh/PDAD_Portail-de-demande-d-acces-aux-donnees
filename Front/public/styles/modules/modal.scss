@@ -1,0 +1,35 @@
+.standard-modal {
+  .ant-modal-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__title {
+    text-align: center;
+    font-size: pxtoem(20);
+    font-weight: 700;
+    color: $color-text-blue;
+    margin-bottom: pxtoem(20, 24);
+  }
+
+  &__info {
+    font-size: pxtoem(14);
+    color: $color-textLight;
+  }
+}
+
+/* Footer buttons */
+.assign-demande-info a {
+  color: #2f54eb;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.assign-demande-info a:hover {
+  color: #1d39c4;
+}
+
+.alertBloc {
+  margin-bottom: pxtoem(15);
+  padding: pxtoem(10);
+}

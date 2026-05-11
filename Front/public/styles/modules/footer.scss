@@ -1,0 +1,103 @@
+.footer {
+  padding: 0 !important; 
+
+  &__container {
+    margin: 0 15px;
+    padding: 15px 10px;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  &__topBand {
+    background: #351f65;
+  }
+
+  &__topRow {
+    display: flex;
+    align-items: flex-start;    
+    justify-content: space-between;
+    gap: 80px;
+    padding: 22px 0;
+    flex-wrap: wrap;
+  }
+
+  &__leftLogos {
+    display: flex;
+    align-items: flex-start;
+    gap: 50px;
+    flex-wrap: wrap;
+    color: white
+  }
+
+  &__logoFresh,
+  &__logoRepublique {
+    display: flex;
+    align-items: center;
+  }
+
+  &__partner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 180px;
+  }
+
+  &__partnerLabel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    opacity: 0.95;
+    font-size: pxtoem(22, 16);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  &__partnerBar {
+    width: 1px;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.45);
+    display: inline-block;
+  }
+
+  &__linksBand {
+    background: #351f65;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    justify-content: center;
+  }
+
+  &__linksRow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 0;
+    flex-wrap: wrap;
+  }
+
+  &__link {
+    position: relative;
+    color: rgba(255, 255, 255, 0.92) ;
+    font-size: pxtoem(16, 16);
+    padding: 0 5px;
+    line-height: 1.4;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.85;
+      color: #fff;
+    }
+  }
+
+  .dividerlinks{
+    background-color: #fff;
+    height: 1em;
+    margin-inline: 5px;
+  }
+
+}
+
+.color-white {
+  color: #fff !important;
+} 

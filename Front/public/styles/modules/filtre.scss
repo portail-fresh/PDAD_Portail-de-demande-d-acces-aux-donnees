@@ -1,0 +1,61 @@
+////filter design
+.filter-section {
+  background-color: #003366;
+  color: white;
+  border-radius: 5px;
+  margin-bottom: 25px;
+  overflow: hidden;
+
+  &__content {
+    padding: 20px;
+    background: linear-gradient(to right, #f0f4f8, #dce3ec);
+  }
+}
+
+.filter-content {
+  background: linear-gradient(to right, #f0f4f8, #dce3ec);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid #ccc;
+  color: #333;
+}
+
+
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-section summary {
+  cursor: pointer;
+  padding: 10px 20px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  background-color: #351f65;
+  border-bottom: 1px solid #1b4672;
+}
+
+
+
+.filter-content input,
+.filter-content select,
+.filter-content .ant-picker {
+  padding: 0 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 220px;
+}
+
+.filter-actions {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+}
+

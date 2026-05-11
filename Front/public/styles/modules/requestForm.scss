@@ -1,0 +1,120 @@
+.requestForm {
+  background: #e2e9f2;
+  border-radius: pxtoem(10);
+
+  .ant-form-item {
+    margin-bottom: pxtoem(10);
+
+    .ant-form-item-label {
+      padding: 0 0 pxtoem(2) !important;
+
+      >label {
+        font-size: 13px;
+      }
+    }
+  }
+
+  .ant-radio-wrapper {
+    font-size: 13px;
+  }
+
+  .ant-checkbox-wrapper {
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+
+  .ant-input,
+  .ant-select-selector,
+  .ant-picker-input>input {
+    font-size: 13px !important;
+  }
+
+  .ant-input::placeholder,
+  .ant-select::placeholder,
+  .ant-input-affix-wrapper input::placeholder,
+  .ant-select-selection-placeholder,
+  .ant-input-textarea::placeholder,
+  .ant-picker-input>input::placeholder {
+    color: #5f5f5f !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  .ant-divider {
+    margin: 0 0 5px;
+
+    .ant-divider-inner-text {
+      padding: 0 5px;
+      color: #0d6efd;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    &::before {
+      width: calc(0.01 * 100%) !important;
+    }
+  }
+
+  .addRepeater {
+    font-size: pxtoem(13);
+    height: pxtoem(30, 13);
+  }
+
+  .blocRepeater {
+    padding: 10px;
+  }
+
+  .repeaterBlocStyle {
+    border-top: 3px dashed #a5b5e2;
+    padding: 15px 0 0;
+    margin-top: 5px;
+  }
+
+  .removeBlocIcon {
+    position: absolute;
+    z-index: 10;
+    right: 5px;
+    top: 2px;
+
+    .ant-btn {
+      height: auto;
+      width: auto;
+      color: #ff7875;
+      background: #fff2f0;
+    }
+  }
+
+  .subSection {
+    color: #2e5ce5;
+    margin: 0;
+    font-style: italic;
+    font-size: pxtoem(12);
+  }
+}
+
+.requestCollapse {
+  &.ant-collapse {
+    border: 0;
+  }
+
+  &.ant-collapse .ant-collapse-item,
+  &.ant-collapse>.ant-collapse-item .ant-collapse-header {
+    border-radius: 8px;
+  }
+
+  &.ant-collapse .ant-collapse-item.ant-collapse-item-active,
+  &.ant-collapse>.ant-collapse-item.ant-collapse-item-active .ant-collapse-header {
+    border-radius: 8px 8px 0 0;
+  }
+
+  .ant-collapse-item {
+    margin-bottom: 15px;
+    border: 0;
+
+    .ant-collapse-header {
+      background-color: $colorBgBlueDark;
+      color: $color-text-white ;
+      font-size: pxtoem(14);
+    }
+  }
+}

@@ -1,0 +1,65 @@
+/* auth style */
+.authBloc {
+  display: flex;
+  flex-direction: column;
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+  margin: 30px auto;
+  background-color: #fff;
+  border-radius: 60px 0 60px 0;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+
+  &__text {
+    color: $color-text-blue;
+    display: block;
+    font-size: pxtoem(16);
+    line-height: pxtoem(25, 16);
+    margin-bottom: pxtoem(10, 16);
+    font-weight: 600;
+  }
+
+  &__subtitle {
+    font-size: pxtoem(14);
+    margin-bottom: pxtoem(10, 14);
+    font-weight: 500;
+    color: $color-text-blue;
+  }
+
+  .ant-input {
+    height: 40px;
+    touch-action: none !important;
+  }
+
+  .ant-input-affix-wrapper {
+    padding: 0 10px;
+  }
+
+  &__forgetpwd {
+    color: #005eb8;
+    font-Weight: bold;
+  }
+
+  &__iconsignup {
+    font-size: 28px;
+    color: #00a6e2;
+  }
+
+  &__linksignup {
+    display: block;
+    color: #005eb8;
+    font-weight: bold;
+  }
+
+
+}
+
+.signInLink {
+  color: #351f65;
+}
+
+.ant-form-item-explain {
+  text-align: left !important;
+}

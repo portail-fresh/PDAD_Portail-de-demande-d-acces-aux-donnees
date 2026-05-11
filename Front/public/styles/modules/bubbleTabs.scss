@@ -1,0 +1,51 @@
+.bubbleTabs {
+  margin: 0 auto;
+  padding: 12px 0;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+
+  .ant-tabs-tab {
+    border-radius: 50px !important;
+    padding: 12px 32px;
+    background: #cacfd4;
+    border: 1px solid #91d5ff;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  .ant-tabs-tab .ant-tabs-tab-btn {
+    color: #333;
+  }
+
+  .ant-tabs-tab-active {
+    background: #1890ff !important;
+    border-color: #1890ff !important;
+  }
+
+  .ant-tabs-tab-active .ant-tabs-tab-btn {
+    color: white !important;
+    font-weight: 600;
+  }
+
+  .ant-tabs-ink-bar {
+    display: none;
+  }
+
+  .ant-tabs-tab:hover .ant-tabs-tab-btn {
+    color: white;
+  }
+
+  .ant-tabs-tab:hover {
+    background: #91d5ff;
+  }
+
+  .ant-tabs-nav {
+    &:before {
+      display: none;
+    }
+  }
+}

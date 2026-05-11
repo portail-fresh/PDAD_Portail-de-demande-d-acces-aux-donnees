@@ -1,0 +1,87 @@
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+  app.emailFrom: "%env(EMAIL_FROM)%"
+  doi_api_base_url: "%env(DOI_API_BASE_URL)%"
+  app.json_file_path: "%kernel.project_dir%/var/uploads/json/formulaire.json"
+  app.yaml_file_path: "%kernel.project_dir%/config/packages/mappings/mapping-json.yaml"
+  app.activation_account: "%env(ACTIVATION_ACCOUNT)%"
+  app.user_verification_url: "%env(USER_VERIFICATION_URL)%"
+  app.document_path: "%kernel.project_dir%/var/uploads/documents"
+  #app.document_uri_prefix: '/uploads/documents'
+  app.document_dir: "%kernel.project_dir%/var/uploads/documents"
+  app.file_path: "%kernel.project_dir%/var/uploads/"
+  app.publication_path: "var/uploads/documents/publication/"
+  app.document_uri_prefix: "/documents"
+  app.validate_new_email: "%env(VALIDATE_NEW_EMAIL)%"
+  app.logo_path: "/assets/images/logo.png"
+  app.max_file_size: "10M"
+  app.limit_caractere: 2500
+  app.time_zone: "Europe/Paris"
+  app.email_assistance: "%env(ASSISTANCE_EMAIL)%"
+  app.turnstile.verify_url: "%env(resolve:TURNSTILE_URL)%"
+  app.turnstile.secret_key: "%env(resolve:TURNSTILE_SECRET_KEY)%"
+
+services:
+  # default configuration for services in *this* file
+  _defaults:
+    autowire: true # Automatically injects dependencies in your services.
+    autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+  # makes classes in src/ available to be used as services
+  # this creates a service per class whose id is the fully-qualified class name
+  App\:
+    resource: "../src/"
+    exclude:
+      - "../src/DependencyInjection/"
+      - "../src/Entity/"
+      - "../src/Kernel.php"
+  App\EventListener\TimestampableListener:
+    arguments:
+      $timeZone: "%app.time_zone%"
+    tags:
+      - { name: doctrine.event_subscriber }
+  App\EventListener\ExceptionListener:
+    tags:
+      - { name: kernel.event_listener, event: kernel.exception }
+
+  App\Service\NotificationService:
+    arguments:
+      $lienPortail: "%env(LIEN_PORTAIL)%"
+  App\Service\DoiService:
+    arguments:
+      $baseUrl: "%doi_api_base_url%"
+  App\Service\UserService:
+    arguments:
+      $userVerificationUrl: "%app.user_verification_url%"
+  App\Service\ContextualDirectoryNamer:
+    public: true
+    tags:
+      - { name: vich_uploader.directory_namer, alias: App\Service\ContextualDirectoryNamer }
+  App\Service\DocumentService:
+    arguments:
+      $uriPrefix: "%app.document_uri_prefix%"
+      $basePath: "%app.document_path%"
+  App\Repository\MessageRepository:
+    arguments:
+      $registry: "@doctrine"
+      $documentService: '@App\Service\DocumentService'
+  App\Service\CohortService:
+    arguments:
+      $userVerificationUrl: "%app.user_verification_url%"
+  App\EventListener\LanguageListener:
+    tags:
+      - { name: kernel.event_listener, event: kernel.request }
+
+  # Service Captcha
+  App\Service\TurnstileValidator:
+    arguments:
+      $verifyUrl: "%app.turnstile.verify_url%"
+      $secretKey: "%app.turnstile.secret_key%"
+
+  App\Service\WordGeneratorService:
+    arguments:
+      $pandocPath: "pandoc"

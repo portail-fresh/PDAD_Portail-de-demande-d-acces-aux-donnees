@@ -1,0 +1,44 @@
+choice_data_base:
+  name: [ id,name ]
+  nameTable: Database
+porter_firstname:
+  name: firstName
+  nameTable: User
+porter_lastname:
+  name: lastName
+  nameTable: User
+porter_function:
+  name: function
+  nameTable: User
+porter_adress:
+  name: adress
+  nameTable: User
+porter_phone:
+  name: phoneNumber
+  nameTable: User
+porter_email:
+  name: email
+  nameTable: User
+porter_institution:
+  name: institution
+  nameTable: User
+porter_laboratory:
+  name: laboratory
+  nameTable: User
+porter_orcid:
+  name: orcidNumber
+  nameTable: User
+project_theme:
+  name: [id,name]
+  nameTable: Theme
+variables_interest_input:
+  name: [id,name]
+  nameTable: DataCategory
+data_conservation_cnil_reference:
+  defaultValue: "004"
+responsible_processing_name:
+  name: [id,name]
+  nameTable: Institution
+sub_contractors_name:
+  name: [id,name]
+  nameTable: Institution

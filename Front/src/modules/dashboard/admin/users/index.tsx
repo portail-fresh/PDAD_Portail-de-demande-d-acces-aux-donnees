@@ -1,0 +1,5 @@
+'use client';
+
+import usersList from "./usersList";
+
+export default usersList;

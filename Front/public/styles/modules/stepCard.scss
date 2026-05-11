@@ -1,0 +1,49 @@
+.stepCard {
+  position: relative;
+  max-width: pxtoem(250);
+  min-height: pxtoem(250);
+  border-radius: 25px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.2s ease;
+  text-align: center;
+  display: flex;
+  align-items: center;
+
+
+  &__number {
+    position: absolute;
+    top: pxtoem(18, 30);
+    left: pxtoem(30, 30);
+    font-size: pxtoem(30);
+    color: $color-text-blue;
+    font-weight: 700;
+    z-index: 2;
+    opacity: 1;
+  }
+
+  &__description {
+    font-size: pxtoem(13);
+    color: $color-textLight;
+  }
+
+  &__title {
+    margin-bottom: pxtoem(5, 14);
+    color: $color-text-blue;
+    font-weight: 600;
+    font-size: pxtoem(14);
+    line-height: pxtoem(16, 14);
+  }
+
+  &__next {
+    position: absolute;
+    top: -40px;
+    left: -25px;
+    z-index: 1;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .stepCard {
+    min-height: pxtoem(200);
+  }
+}

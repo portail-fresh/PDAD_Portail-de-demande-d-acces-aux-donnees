@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            margin: 100px 80px 80px 80px;
+        }
+
+        header {
+            text-align: center;
+            font-weight: bold;
+            font-size: 12px;
+            border-bottom: 1px solid #ccc;
+            height: 50px!important;
+        }
+
+        footer {
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 60px;
+            text-align: center;
+            font-size: 12px;
+            border-top: 1px solid #585656;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .content {
+            margin-top: 20px;
+        }
+        p {
+            margin-bottom: 15px!important;
+            line-height: 1.5!important;
+        }
+
+        .box {
+            border: 3px solid #4830e1;
+            background-color: rgb(183, 183, 255);
+            margin-top: 50px;
+            font-size: 11px;
+            border-radius: 15px;
+            padding: 20px;
+            max-width: 800px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .box h3 {
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .attention {
+            color: #262626;
+            font-weight: bold;
+            margin-top: 20px;
+            text-decoration: underline;
+        }
+
+        .box ul {
+            margin-top: 10px;
+            margin-bottom: 10px;
+            padding-left: 20px;
+        }
+        .box li::before {
+            content: " ";
+            margin-left: -1em;
+            position: absolute;
+            margin-bottom: 8px;
+        }
+        .section-part {
+            font-family: Arial, sans-serif;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .titre-section {
+            margin-bottom: 5px;
+        }
+
+        .intro {
+            margin-bottom: 5px;
+        }
+
+
+        .list-traits {
+            list-style: none;
+            padding-left: 3em!important;
+        }
+
+        .list-traits li::before {
+            content: "-  ";
+            margin-left: -1em;
+            position: absolute;
+        }
+
+        .table-bordered {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: Arial, sans-serif;
+            padding-bottom: 20px;
+        }
+
+        .table-bordered th,
+        .table-bordered td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .table-bordered thead {
+            background-color: #f0f0f0;
+        }
+
+        .annexe-title {
+            color: #4557FF;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        .bordered-title {
+            border: 1px solid #0c0c0c; /* bordure bleue */
+            padding: 6px;
+            font-weight: bold;
+            font-size: 13px;
+            width: fit-content;
+            margin-bottom: 10px;
+        }
+        .bordered-italic-title {
+            border: 1px solid #0c0c0c; /* bordure bleue */
+            padding: 8px;
+            font-size: 12px;
+            width: fit-content;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        .annexe-subtitle {
+            font-size: 15px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #4557FF;
+        }
+        .sm-subtitle {
+            font-size: 13px;
+            font-weight: bold;
+            color: #4557FF;
+            margin: 7px 0;
+        }
+        ul li{
+            margin-bottom: 10px!important;
+        }
+        .bold {
+            font-weight: bold;
+        }
+        .annexe-section {
+            color: #1b1b1b;
+        }
+
+        .purple-table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .purple-table th, .purple-table td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            vertical-align: top;
+        }
+
+        .purple-table th {
+            background-color: #5F63D3;
+            color: white;
+            text-align: left;
+        }
+
+        .dark-purple {
+            background-color: #5F63D3;
+            color: white;
+            width: 200px;
+            font-weight: bold;
+        }
+
+        .light-purple {
+            background-color: #E5ECFF;
+        }
+
+        .light-purple a {
+            color: #5F63D3;
+            text-decoration: underline;
+        }
+        .unstyled-list {
+            list-style-type: none!important;
+        }
+        .list-puce {
+            list-style-type: circle;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <p style="text-align: center">
+        <strong>CONVENTION D’ACCES DES DONNEES DANS LE CADRE D’UNE <br/>
+            REUTILISATION DES DONNEES A CARACTERE PERSONNEL</strong>
+    </p>
+</header>
+
+<div class="content">
+    <p>Entre : </p>
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>&nbsp;</th>
+            </tr>
+        </thead>
+        <tr>
+            <td>L’Institut National de la Santé et de la Recherche Médicale</td>
+        </tr>
+        <tr>
+            <td>Établissement Public à caractère Scientifique et Technologique,</td>
+        </tr>
+        <tr>
+            <td>Dont le siège est 101 rue de Tolbiac 75013 Paris</td>
+        </tr>
+        <tr>
+            <td>Représenté par son Président-directeur Général</td>
+        </tr>
+        <tr>
+            <td>et par délégation, par [Coordonnées]</td>
+        </tr>
+        <tr>
+            <td>N° de SIRET : 180 036 048 02409</td>
+        </tr>
+    
+    </table>
+
+    <div>Ci-après dénommé « l’Inserm  » ou « Fournisseur »</div>
+
+    <p>Et : </p>
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>&nbsp;</th>
+            </tr>
+        </thead>
+        <tr>
+            <td>{{ publicationValues['responsible_processing_name_hidden']|default('') }}</td>
+        </tr>
+        <tr>
+            {% set responsible_processing_address = publicationValues['responsable_processing_adress']|default(null) %}
+
+            <td>Dont le siège 
+            {% if responsible_processing_address %}
+                {{ publicationValues['responsable_processing_adress']}} 
+            {% else %}
+                [Adresse de l’établissement]
+            {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <td>Représenté par son Directeur général 
+            {{ publicationValues['responsible_processing_lastname']|default('') }} 
+            {{ publicationValues['responsible_processing_firstname']|default('') }} 
+             {{ publicationValues['responsible_processing_email']|default('') }}
+            </td>
+        </tr>
+        <tr>
+            <td>N° de SIRET : [A compléter] </td>
+        </tr>
+    </table>
+    <p>Ci-après dénommé « Bénéficiaire ».</p>
+
+    <div class="section-part">
+        <p class="titre-section"><strong>Préambule</strong></p>
+        <p>[A compléter par les parties. Rappeler, en quelques lignes, les raisons qui motivent cette convention] </p>
+
+        <p>Attendu que : </p>
+        <ul class="list-traits">
+            <li>Le Fournisseur détient les Données de la Recherche collectées sous sa responsabilité de traitement ;</li>
+            <li>Le Bénéficiaire souhaite utiliser les Données du Projet pour les besoins du Projet, sous sa responsabilité de traitement.</li>
+        </ul>
+    </div>
+
+    <div class="section-part">
+        <p><strong>ARTICLE 1.	DEFINITIONS </strong></p>
+        <p>
+            Dans le présent accord, les termes suivants commençant par une lettre majuscule, auront les significations respectives suivantes, étant entendu que les mots au pluriel peuvent s’entendre au singulier et réciproquement.
+        </p>
+        <p>
+            Les définitions figurant à l’article 4 du règlement (UE) 2016/679 du Parlement européen et du Conseil du 27 avril 2016 relatif à la protection des personnes physiques à l'égard du traitement des données à caractère personnel et à la libre circulation de ces données, et abrogeant la directive 95/46/CE (règlement général sur la protection des données - RGPD), s’appliquent de plein droit à la présente Convention.
+        </p>
+    </div>
+    <div class="section-table">
+        <table  class="table-bordered">
+            <thead>
+            <tr>
+                <th>&nbsp;</th>
+            </tr>
+        </thead>
+            <tr>
+                <td  style="width: 40%;"><strong>Autorisation </strong></td>
+                <td  style="width: 60%;">
+                    Désigne l’ensemble des avis et autorisations délivrés par l’Autorité Compétente, ainsi que les déclarations et plus généralement l’ensemble des formalités devant être effectuées conformément aux Lois et Règlements applicables.
+                </td>
+            </tr>
+            <tr>
+                <td  style="width: 40%;"><strong> Autorité Compétente </strong></td>
+                <td  style="width: 60%;">
+                    Désigne, non limitativement, l’ensemble des agences, services ou ministères auprès desquels des formalités doivent être accomplies, conformément aux Lois et Règlements, afin d’obtenir une Autorisation nécessaire à la réalisation de la Recherche ou du Projet.                </td>
+            </tr>
+            <tr>
+                <td  style="width: 40%;"><strong> Bénéficiaire </strong></td>
+                <td  style="width: 60%;">
+                    Désigne la personne morale responsable du Projet sollicitant auprès du Fournisseur les Données du Projet.
+                </td>
+            </tr>
+            <tr>
+                <td  style="width: 40%;"><strong> Convention </strong></td>
+                <td  style="width: 60%;">
+                    Désigne l’ensemble constitué par le présent accord ainsi que ses annexes, qui en font partie intégrante, et éventuels avenants.
+                </td>
+            </tr>
+            <tr>
+                <td  style="width: 40%;"><strong> Données de la Recherche </strong></td>
+                <td  style="width: 60%;">
+                    Désignent les Données collectées par et sous la responsabilité du Fournisseur dans le cadre de la Recherche.<br/>
+                    Ces Données peuvent être, sans que cette liste soit limitative, des données biologiques, cliniques associées aux éléments biologiques d’origine humaine, brutes ou agrégées. Ces Données peuvent notamment être des Données à Caractère Personnel.
+                </td>
+            </tr>
+            <tr>
+            <tr>
+                <td  style="width: 40%;"><strong> Données du Projet </strong></td>
+                <td  style="width: 60%;">
+                    Désignent en tout ou partie les Données de la Recherche mises à disposition du Bénéficiaire par le Fournisseur pour les besoins du Projet.
+                </td>
+            </tr>
+            <tr>
+                <td  style="width: 40%;"><strong> Données nouvelles du Projet </strong></td>
+                <td  style="width: 60%;">
+                    Désignent les Données collectées par et sous la responsabilité du Bénéficiaire dans le cadre du Projet. Le Fournisseur n’est pas responsable de la collecte de ces Données nouvelles du Projet.
+                </td>
+            </tr>
+            <tr>
+                <td  style="width: 40%;"><strong> Fournisseur  </strong></td>
+                <td  style="width: 60%;">
+                    Désigne la personne morale responsable de la Recherche mettant à disposition du Bénéficiaire les Données du Projet. Le Fournisseur est l’Inserm.
+                </td>
+            </tr>
+            <tr>
+                <td  style="width: 40%;"><strong> Informations Confidentielles  </strong></td>
+                <td  style="width: 60%;">
+                   Désignent toutes informations et/ou toutes données sous quelque forme et de quelque nature qu’elles soient, incluant notamment tous documents, écrits, ou imprimés, tous échantillons, modèles, informations relatives à des logiciels et/ou matériels et/ou méthodes, descriptifs, savoir-faire, procédés, applications et/ou connaissances brevetables ou non, quel que soit le support utilisé pour leur communication, par quelque moyen que ce soit, divulguées par une Partie à une ou plusieurs autres Parties au titre de la Convention.
+                </td>
+            </tr>
+            <tr>
+                <td  style="width: 40%;"><strong> Lois et Règlements </strong></td>
+                <td  style="width: 60%;">
+                    Désignent l’ensemble des dispositions normatives françaises ou européennes applicables aux Données et à leur utilisation dans le cadre de la Recherche et du Projet.
+                </td>
+            </tr>
+            <tr>
+                <td  style="width: 40%;"><strong> Personnes Concernées </strong></td>
+                <td  style="width: 60%;">
+                    Désigne les personnes physiques incluses dans la Recherche ainsi que, le cas échéant les personnes physiques visées à l’article L.1122-2 du Code de la Santé Publique.
+                </td>
+            </tr>
+            <tr>
+                <td  style="width: 40%;"><strong> Projet </strong></td>
+                <td  style="width: 60%;">
+                    Désigne la recherche intitulée {{ application.title }} placée sous la responsabilité du Bénéficiaire pour lequel les Données du Projet sont nécessaires au Bénéficiaire.</td>
+            </tr>
+            <tr>
+                <td  style="width: 40%;"><strong> Recherche </strong></td>
+                <td  style="width: 60%;">
+                    Désigne la recherche intitulée {{ publicationValues['cohortName'] }} réalisée sous la responsabilité du Fournisseur.
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="section-part">
+        <p><strong>ARTICLE 2.	OBJET </strong></p>
+        <p>
+           Les Parties sont chacune soumises aux obligations légales et règlementaires applicables aux traitements de Données 
+           dont il se portent Responsables de traitement et s’engagent l’une vis-à-vis de l’autre au respect de ces obligations 
+           dans le cadre de la présente Convention. Le présent article de la Convention a pour objet de définir les droits et 
+           obligations des Parties à l’occasion :
+        </p>
+        <ul class="list-traits">
+            <li> De la mise à disposition par le Fournisseur des Données du Projet via le système d’information « France Cohortes »; </li>
+            <li> De l’utilisation des Données du Projet par et sous la responsabilité du Bénéficiaire pour le Projet dans le système d’information « France Cohortes ».</li>
+        </ul>
+    </div>
+    <div class="section-part">
+        <p><strong>ARTICLE 3.	DESCRIPTION DES OPERATIONS LIEES A LA FOURNITURE </strong></p>
+        <p>
+            Les Données du Projet fournies par le Fournisseur au Bénéficiaire, ainsi que les caractéristiques de la réutilisation des Données du Projet par le Bénéficiaire dans le cadre du Projet sont précisées dans le document figurant en Annexe 1.
+        </p>
+        <p>Le Fournisseur met à disposition du Bénéficiaire le système d’information « France Cohortes » pour assurer la conservation des Données du Projet, de conformité aux exigences techniques décrites à l’Annexe 2.
+        </p>
+    </div>
+    <div class="section-part">
+        <p><strong>ARTICLE 4.	DESCRIPTION DES CONDITIONS ET MODALITES TECHNIQUES DE MISE A DISPOSITION DES DONNEES PAR LE FOURNISSEUR </strong></p>
+        <p>
+            Le Bénéficiaire s’engage à effectuer toutes les formalités nécessaires auprès des Autorités Compétentes afin d’obtenir les Autorisations nécessaires à la réalisation du Projet.
+        </p>
+        <p>
+            Le Bénéficiaire dispose d’un délai de six (6) mois à compter de la date de signature de la Convention, renouvelable par accord des Parties, afin d’obtenir les Autorisations. A défaut, il sera mis un terme anticipé à la Convention par l’une ou l’autre des Parties.
+        </p>
+        <p>Le Bénéficiaire notifiera au Fournisseur une copie des Autorisations, en ce compris : </p>
+        <ul class="list-traits">
+            <li>Une copie de la déclaration de conformité à une méthodologie de référence ou une copie de l’autorisation CNIL pour le Projet ; </li>
+            <li>Une copie des formalités accomplies auprès du CESREES ou du CPP par le Bénéficiaire.</li>
+        </ul>
+        <p>
+            A compter de la réception de ces notifications, les Données du Projet seront fournies par le Fournisseur au Bénéficiaire, via le système d’information France Cohortes de l’Inserm (France Cohortes). Les mesures de sécurité techniques et organisationnelles prises pour assurer la sécurité de la mise à disposition des Données du Projet sont décrites en Annexe 2.
+        </p>
+        <p>
+            Seules les personnes nommément désignées et habilitées par le Bénéficiaire accéderont aux Données du Projet, via France Cohortes. Aucune Donnée ne pourra être traitée en dehors de France Cohortes.
+        </p>
+    </div>
+    {#    Article 5 #}
+    <div class="section-part">
+        <p><strong>ARTICLE 5.	GARANTIE </strong></p>
+        <p>
+            Le Fournisseur garantit qu’il est autorisé à fournir les Données du Projet et que toutes les Données du Projet fournies au Bénéficiaire ont été collectées conformément aux Lois et Règlements en vigueur au moment de la réalisation de la Recherche et que l’expression de la volonté des Personnes Concernées, dont sont issus les Données du Projet, permet à la date de fourniture des Données au Bénéficiaire d’utiliser les Données dans le cadre du Projet.        </p>
+
+        <p>
+            Il est rappelé que la Personne concernée peut à tout moment s’opposer à l’utilisation des Données du Projet la concernant ; en conséquence, le Fournisseur n’offre en la matière aucune garantie de non-opposition de la part de la Personne concernée exprimée au cours de la réalisation du Projet.
+        </p>
+        <p>
+            Le Bénéficiaire garantit au Fournisseur, y compris ses dirigeants et personnels, contre tout recours concernant le traitement réalisé dans le cadre du Projet à compter de la date de fourniture des Données, formé par les Personnes Concernées ou leurs ayants-droit, qui serait fondé sur le non-respect par le Bénéficiaire des Lois et Règlements en vigueur ou des stipulations de la Convention s’agissant des modalités d’utilisation des Données du Projet dans le cadre du Projet.
+        </p>
+        <p>
+            Le Fournisseur pourra appeler le Bénéficiaire en garantie en cas de recours formé contre le Fournisseur concernant une activité réalisée à compter de la date de fourniture des Données du Projet du fait du non-respect par le Bénéficiaire de ses obligations. Les stipulations du présent alinéa restent en vigueur nonobstant le terme de la Convention ou sa résiliation.
+        </p>
+        <p>
+            De même, le Fournisseur garantit le Bénéficiaire, y compris ses dirigeants et ses personnels, contre tout recours, formé par les Personnes Concernées ou leurs ayants-droit, qui serait fondé sur le non-respect par le Fournisseur des Lois et Règlements en vigueur s’agissant de la réalisation de la Recherche ou des stipulations de la Convention s’agissant notamment, selon le cas d’espèce, des modalités de recueil des Données du Projet, des modalités d’information des Personnes concernées et du recueil de l’expression de leur volonté pour l’utilisation des Données du Projet telles que ces modalités sont définies dans la Convention. Le Bénéficiaire pourra appeler le Fournisseur en garantie en cas de recours formé contre le Bénéficiaire, y compris ses dirigeants et son personnel, du fait du non-respect par le Fournisseur de ces obligations. Les stipulations du présent alinéa restent en vigueur nonobstant le terme de la Convention ou de sa résiliation.
+        </p>
+    </div>
+    {#    Article 6 #}
+    <div class="section-part">
+        <p><strong>ARTICLE 6.	INFORMATION DES PERSONNES CONCERNEES  </strong></p>
+        <p>
+            Dans le cadre de la Recherche, le Fournisseur garantit avoir informé les Personnes Concernées, conformément aux Lois et Règlements applicables à la Recherche au moment de sa réalisation.
+        </p>
+        <p>
+            Les Personnes Concernées ont été individuellement informées par le Fournisseur du principe général de possible réutilisation 
+            des Données de la Recherche à des fins de recherche ultérieure, lors de la collection initiale des Données de la Recherche 
+            à l’occasion de la Recherche.
+        </p>
+        <p>
+          Les Personnes Concernées sont renvoyées vers un « portail de transparence » mis en place par Fournisseur grâce auquel 
+          les Personnes Concernées sont informées de la réutilisation effective des Données pour les besoins du Projet et à 
+          des fins de recherche ultérieure. Les Personnes Concernées peuvent exercer leurs droits, tels que prévus par les 
+          Lois et Règlements, via ce portail pour s’opposer à la réutilisation de leurs Données à caractère personnel dans le 
+          cadre du Projet
+        </p>
+        <p>
+          Les Données du Projet mises à disposition du Bénéficiaire par le Fournisseur sont relatives à des Personnes Concernées qui n’ont pas exprimé une opposition à ce principe général de réutilisation.
+        </p>
+        <p>
+          Les Personnes Concernées sont également informées d’un point de contact afin que les Personnes Concernées puissent exercer de leurs droits.
+        </p>
+    </div>
+    {#    Article 7 #}
+    <div class="section-part">
+        <p><strong> ARTICLE 7.	DROIT DES PERSONNES CONCERNÉES  </strong></p>
+        <p>
+            Le Bénéficiaire, en sa qualité de Responsable du traitement des Données non directement identifiantes, est et reste destinataire de toutes les demandes des Personnes Concernées relatives au traitement dont le Bénéficiaire. Le Bénéficiaire est responsable du respect des droits des Personnes concernées.
+        </p>
+        <p>
+            Cependant, les Données du Projet fournies par le Fournisseur au Bénéficiaire comprennent des données non directement identifiantes qui ne permettent pas au Bénéficiaire de corréler la Donnée du Projet concernée par la demande et la Personne Concernée, limitant voire empêchant le Bénéficiaire de faire droit simplement aux demandes desdites Personnes Concernées. 
+        </p>
+        <p>
+            En conséquence, le Fournisseur s’engage à apporter une assistance au Bénéficiaire afin de l’aider à répondre aux obligations qui pèsent sur le Bénéficiaire s’agissant du droit des personnes.
+        </p>
+        <p>A cet effet :</p>
+        <p>
+            Dès réception d’une telle demande formulée par une Personne Concernée, le Bénéficiaire devra informer le Fournisseur 
+            de ladite demande sans délais.
+        </p>
+        <p>
+            Ces demandes sont adressées au Bénéficiaire via le point de contact mentionné à l’article 13 du présent contrat.
+        </p>
+        <p>
+            Le Fournisseur et le Bénéficiaire coopèreront afin de préparer et valider le projet de réponse à la demande de la Personne Concernée. 
+        </p>
+        <p>
+            Le Bénéficiaire s’engage d’une façon générale à mettre en œuvre toute les actions nécessaires afin de répondre aux demandes des Personnes Concernées (limitation de traitement, effacement des données, etc.).
+        </p>
+        <p>
+            Le Fournisseur répondra aux Personnes concernées, au nom et pour le compte du Bénéficiaire, dans le cadre du Projet.
+        </p>
+    </div>
+    {#    Article 8 #}
+    <div class="section-part">
+        <p><strong> ARTICLE 8.	LIMITATION DES FINALITES ET DE LA CONSERVATION</strong></p>
+        <p>
+            Le Bénéficiaire traitera les Données du Projet uniquement pour les besoins du Projet. 
+            Le Bénéficiaire ne conservera pas les Données plus longtemps que ce qui est nécessaire à la réalisation du Projet.
+        </p>
+        <p>À l’issue du délai accordé pour leur exploitation (Annexe 1), les données seront détruites et un procès-verbal de destruction sera transmis au Fournisseur.</p>
+    </div>
+    {#    Article 9 #}
+    <div class="section-part">
+        <p><strong> ARTICLE 9.	EXACTITUDE DES DONNEES</strong></p>
+        <p>
+            Le Fournisseur, [fréquence à définir] s’engage à informer le Bénéficiaire si les Données du Projet mises à disposition sont inexactes ou obsolètes.
+        </p>
+    </div>
+    {# Article 10 #}
+    <div class="section-part">
+        <p><strong>ARTICLE 10. MINIMISATION DES DONNÉES</strong></p>
+        <p>
+            Le Bénéficiaire veille à ce que les Données du Projet soient adéquates, pertinentes et limitées à ce qui est nécessaire au regard de la ou des finalités du traitement du Projet. Le Bénéficiaire se porte garant du respect de ce principe et de sa continuité durant l’exécution du Projet.
+        </p>
+    </div>
+
+{#     Article 11#}
+    <div class="section-part">
+        <p><strong>ARTICLE 11. NOTIFICATION DES VIOLATIONS DE DONNEES A CARACTERE PERSONNEL</strong></p>
+        <p>
+            Lorsqu'une violation de données à caractère personnel est susceptible d'engendrer un risque élevé pour les droits et libertés d'une personne physique, le Responsable du traitement communique la violation de données à caractère personnel à la Personne concernée dans les meilleurs délais sauf exceptions prévues à l’article 34 du RGPD.
+        </p>
+        <p>
+            Attendu que les Données fournies par le Fournisseur au Bénéficiaire comprennent des données d’identification qui ne permettent pas au Bénéficiaire de contacter les Personnes Concernées, le Fournisseur accepte, au nom et pour le compte du Bénéficiaire, à la demande du Bénéficiaire, de notifier aux Personnes concernées les violations de données.
+        </p>
+        <p>
+            La notification sera effectuée dans les conditions mentionnées aux articles 33 et 34 du RGPD, à savoir qu’elle devra décrire, en des termes clairs et simples, la nature de la violation de données à caractère personnel et contenir au moins :
+        </p>
+        <ul class="list-puce">
+            <li>la description de la nature de la violation de données à caractère personnel y compris, si possible, les catégories et le nombre approximatif de personnes concernées par la violation et les catégories et le nombre approximatif d'enregistrements de données à caractère personnel concernés ;</li>
+            <li>le nom et les coordonnées du délégué à la protection des données de la Partie concernée ou d'un autre point de contact auprès duquel des informations supplémentaires peuvent être obtenues ;</li>
+            <li>la description des conséquences probables de la violation de données à caractère personnel ;</li>
+            <li>la description des mesures prises pour remédier à la violation de données à caractère personnel, y compris, le cas échéant, les mesures pour en atténuer les éventuelles conséquences négatives.</li>
+        </ul>
+        <p>
+            Le Bénéficiaire est seul responsable de la décision de notification et du contenu de la notification.
+        </p>
+    </div>
+
+{#    #}{# Article 12 #}
+    <div class="section-part">
+        <p><strong>ARTICLE 12. SOUS-TRAITANCE</strong></p>
+        <p>
+            Chaque Partie est libre de recourir à un sous-traitant pour l’exécution des tâches mises à sa charge en application de la présente Convention.
+        </p>
+        <p>
+            Cette Partie sera pleinement responsable de la réalisation des tâches qu’elle sous-traitera à un tiers.
+        </p>
+        <p>
+            La Partie ayant recours à un sous-traitant veillera à l’établissement d’un contrat entre elle et le sous-traitant. Ce contrat de sous-traitance devra être compatible avec les stipulations de la Convention.
+        </p>
+        <p>
+            Le tiers sous-traitant ne saurait prétendre à un quelconque droit de propriété intellectuelle ou d‘exploitation sur les Données.
+        </p>
+
+        <p>
+            <strong>12.1. Sous-traitants autorisés</strong>
+        </p>
+        <p>
+        {# L'ancien code dynamique est remplacé par le code statique ci-dessous
+        Merci de consulter l'histhorique git de ce fichier au cas de restauration de la dynamisation de cette partie #}
+            « Sans préjudice des dispositions de l’article 12 des présentes, le Fournisseur est autorisé à faire appel à l’entité A, CompuGroup 
+            Médical France (ci-après, le « sous-traitant ultérieur ») pour mener les activités de traitement suivantes : Gestion des utilisateurs 
+            de l’annuaire active directory du système d’information : création, modification et suppression des identifiants utilisateurs. »
+        </p>
+
+
+    </div>
+{#     Article 13#}
+    <div class="section-part">
+        <p><strong>ARTICLE 13.	NOTIFICATIONS ET DELEGUEE A LA PROTECTION DES DONNEES</strong></p>
+        <p>
+            Tout courrier, envoi ou notification quelconque à intervenir en application de la Convention devra, sous peine d'irrecevabilité et sans préjudice du respect des conditions de forme légales, usuelles ou conventionnellement convenues entre les Parties, être adressées par lettre recommandée avec avis réception aux personnes suivantes :
+        </p>
+        <p>
+            Pour le Bénéficiaire :
+        </p>
+        
+        <ul class="list-traits">
+            <li>
+                {{ publicationValues['porter_lastname']|default('') }} {{ publicationValues['porter_firstname']|default('') }} {{ publicationValues['porter_email']|default('') }}
+            </li>
+        </ul>
+        <p>
+            Pour le Fournisseur :
+        </p>
+        <ul class="list-traits">
+            <li>
+            	[Point de contact principal Annexe 1]
+            </li>
+        </ul>
+        <p>
+            Toute modification des dispositions du présent article concernant une Partie devra être portée à la connaissance des autres Parties dans les plus brefs délais, par courrier en recommandé avec accusé de réception. Sous réserve du respect de cette procédure, les modifications de cet article ne nécessitent pas la conclusion d’un avenant.
+        </p>
+        <p>
+            En cas de difficulté importante ou persistante concernant la protection des données, les notifications peuvent également être adressées au délégué à la protection des données de la partie concernée, en précisant les références de la présente convention.
+        </p>
+        <p>
+            Les Parties se communiquent le nom et les coordonnées de leur délégué à la protection des données, tel que :
+        </p>
+        <p>
+            Pour le Bénéficiaire :
+        </p>
+        {% set responsible_processing_dpo_firstname = publicationValues['responsible_processing_dpo_firstname']|default(null) %}
+
+        {% if responsible_processing_dpo_firstname %}
+            <ul class="list-traits">
+                <li>
+                    {{ publicationValues['responsible_processing_dpo_lastname']|default('') }} {{ publicationValues['responsible_processing_dpo_firstname']|default('') }} {{ publicationValues['responsible_processing_dpo_email']|default('') }}
+                </li>
+            </ul>
+        {% else %}
+            [Coordonnées DPO du Bénéficiaire] 
+        {% endif %}
+        <p>
+            Pour le Fournisseur :
+        </p>
+        <ul class="list-traits">
+            <li><a href="#">dpo@inserm.fr</a>  ou à l’adresse postale suivante : Délégation à la protection des données 
+            de l’Inserm, 101 rue Tolbiac, 75013 Paris</li>
+        </ul>
+        <p>Le délégué à la protection des données du Bénéficiaire sera identifié par principe comme point de contact pour les Personnes concernées dans le cadre du Projet.</p>
+    </div>
+    {#  Article 14#}
+    <div class="section-part">
+        <p><strong>ARTICLE 14.	REGISTRE DES CATEGORIES D’ACTIVITES DE TRAITEMENT</strong></p>
+        <p>
+            Chaque Partie déclare tenir par écrit un registre de toutes les catégories d’activités de traitement dont ladite Partie est responsable.        </p>
+     {# Article 15#}
+    <div class="section-part">
+        <p><strong>ARTICLE 15.	PROPRIÉTÉ INTELLECTUELLE</strong></p>
+        <p>[A compléter par les parties]</p>
+    </div>    
+    {# Article 16#}
+    <div class="section-part">
+        <p><strong>ARTICLE 16.	ANNEXE</strong></p>
+        <p>
+            Annexe 1 – Description du traitement <br/>
+            Annexe 2 - Description des mesures de sécurité du Système d’Information France Cohortes
+        </p>
+        <br/>
+        <p>
+            Fait en deux (2) exemplaires,
+        </p>
+        Pour le Fournisseur <br/>
+        XXXX <br/>
+        Le : <br/>
+        <br/>
+
+        <br/>
+        Pour le Bénéficiaire <br/>
+        XXX <br/>
+        Le :
+    </div>
+
+    {# Annexe 1#}
+    <div class="annexe-section">
+        <div class="annexe-title">
+            Annexe 1 – Description du traitement
+        </div>
+        
+{#         Fiche identité de la recherche#}
+        <div class="annexe-subtitle">
+            1.	Fiche d’identité de la Recherche
+        </div>
+        <div>
+            <ul>
+                <li><strong>Titre de la Recherche : </strong> {{ publicationValues['cohortName'] }} </li>
+                <li><strong>Acronyme de la Recherche : </strong>{{ publicationValues['cohortAcronym'] }} </li> 
+                <li><strong>Responsable de traitement dans le cadre de la Recherche : </strong>[Fournisseur : Inserm] {{ publicationValues['cohortSupervisors'] }}</li>
+                <li><strong>Investigateur coordinateur ou responsable scientifique : </strong>[Nom, statut, coordonnées]</li> 
+                <li><strong>Statut règlementaire de la Recherche : </strong>{{ publicationValues['data_conservation_cnil']|default('') }} [Préciser la qualification réglementaire de la Recherche et les autorisations obtenues]</li>
+                <li><strong>Délégués à la protection des données : </strong>Teodora YOVKOVA, (dpo@inserm.fr), 101 rue Tolbiac, 75013 Paris.</li>
+                <li><strong>Point de contact principal : </strong>
+                     [Nom, statut, coordonnées]
+                </li>
+                <li><strong>Date de fin de la Recherche : </strong>
+                    [Date de fin de conservation en base active autorisée par la CNIL]
+                </li>
+            </ul>
+        </div>
+        <div class="section-table">
+            <table  class="table-bordered">
+            <thead>
+                <tr>
+                    <th>&nbsp;</th>
+                </tr>
+            </thead>
+                <tr>
+                    <td  style="width: 50%;"><strong>Date de mise à disposition </strong></td>
+                    <td  style="width: 50%;">
+                    </td>
+                </tr>
+            </table>
+        </div>
+{#         2.	Fiche d’identité du Projet#}
+        <div class="annexe-subtitle">
+            2.	Fiche d’identité du Projet
+        </div>
+        <div>
+            <ul>
+                <li><strong>Titre du Projet  : </strong>{{ application.title }}</li>
+                <li><strong>Acronyme du Projet  : </strong>{{ application.acronym }}</li>
+                <li><strong>Promoteur  du Projet  : </strong></li>
+                <li>
+                    <strong>Responsable de traitement dans le cadre du Projet : </strong>  
+                    {% set responsible_processing_name_other = publicationValues['responsible_processing_name_other']|default(null) %}
+                    {% if responsible_processing_name_other %} {{ responsible_processing_name_other }} {% else %}  {{ publicationValues['responsible_processing_name_hidden']|default('') }} {% endif %}
+                    {% if publicationValues['responsible_processing_firstname'] is defined and publicationValues['responsible_processing_firstname'] %}
+                        {{ publicationValues['responsible_processing_lastname']|default('') }}  {{ publicationValues['responsible_processing_firstname']|default('') }}
+                    {% else %}
+                        {{ publicationValues['porter_lastname']|default('') }} {{ publicationValues['porter_firstname']|default('') }}
+                    {% endif %}
+                </li>
+                <li>
+                    <strong>Investigateur coordinateur ou responsable scientifique : </strong>
+                    {{ publicationValues['porter_lastname']|default('') }} {{ publicationValues['porter_firstname']|default('') }} {{ publicationValues['porter_email']|default('') }}
+                </li>
+                <li>
+                    <strong>Finalité(s) du traitement dans le cadre du Projet :  </strong>
+                    [Explication et justification des objectifs du Projet]
+                    {{ publicationValues['project_resume'] is defined ? publicationValues['project_resume']|raw : '' }}
+                </li>
+                <li>
+                    <strong>Objectif principal du projet : </strong>
+                    {{ publicationValues['project_object_principal'] is defined ? publicationValues['project_object_principal']|raw : '' }}
+                </li>
+                <li><strong>Base légale : </strong>
+                    {% if publicationValues['responsible_processing_statuts'] == 'privee' %}intérêt légitime 
+                        {% set project_porter_justifaction = publicationValues['project_porter_justifaction']|default(null) %}
+                        {% if project_porter_justifaction %}{{ project_porter_justifaction }}{% endif %}
+                    {% else %}
+                        mission d’intérêt public
+                    {% endif %}
+                </li>
+                <li><strong>Statut règlementaire du Projet : </strong>{{ publicationValues['data_conservation_cnil']|default('') }} 
+                [Préciser la qualification réglementaire de la Recherche et les autorisations obtenues] {{ publicationValues['data_conservation_cnil_reference']|default('') }}</li>
+                <li><strong>Durée de conservation des Données du Projet : </strong>{{ publicationValues['data_conservation_duration']|default('') }} mois</li>
+                <li><strong>Délégué à la protection des données : </strong>
+                    {% set responsible_processing_dpo_lastname = publicationValues['responsible_processing_dpo_lastname']|default(null) %}
+                    {% if responsible_processing_dpo_lastname %}
+                        {{ publicationValues['responsible_processing_dpo_lastname']|default('') }} {{ publicationValues['responsible_processing_dpo_firstname']|default('') }},
+                        {{ publicationValues['responsible_processing_dpo_email']|default('') }}
+                    {% else %}
+                        [Nom prénom du DPO, mail, adresse]
+                    {% endif %}
+                </li>
+                <li>
+                    <strong>Point de contact principal </strong>
+                    {{ publicationValues['porter_lastname']|default('') }} {{ publicationValues['porter_firstname']|default('') }},
+                    {{ publicationValues['porter_function']|default('') }},
+                    {{ publicationValues['porter_phone']|default('') }},
+                    {{ publicationValues['porter_email']|default('') }}
+                </li>
+            </ul>
+        </div>
+        <div class="annexe-subtitle">
+            3.	Description des Données du Projet fournies
+        </div>
+        <p class="bold">3.1. Catégorie de personnes concernées par le traitement </p>
+        <div class="bordered-italic-title">
+            {{ publicationValues['population_features']|default('') | raw}}
+        </div>
+        <p class="bold">3.2. Catégorie et source des données</p>
+        {% set justification_data_category = publicationValues['justification_data_category']|default(null) %}
+        {% if justification_data_category %}
+            {{ publicationValues['justification_data_category']|default('') | raw}}
+        {% endif %}
+        <p>
+        <table class="table-bordered">
+            <thead>
+                <tr>
+                    <th>&nbsp;</th>
+                </tr>
+            </thead>
+            <tr>
+                <td class="bold">Catégorie de données</td>
+                <td class="bold">Type de données</td>
+                <td class="bold">Source de données</td>
+            </tr>
+            {% for dataCategory in publicationValues['variables_interest_input']  %}
+                <tr>
+                    <td>{% if dataCategory %} {{ dataCategory}} {% endif %}</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+{#        Annexe 2#}
+    {% if publicationValues['accommodation_tiers'] == 'fc' %}
+        <div class="annexe-section">
+            <div class="annexe-title">
+                Annexe 2 – Description des mesures de sécurité du Système d’Information France Cohortes
+            </div>
+            <div class="annexe-subtitle">
+                1.	Mesures de sécurité relatives aux données
+            </div>
+            <div class="sm-subtitle">
+                1.1. Chiffrement
+            </div>
+            <p>
+                Le chiffrement des flux entrants via la couche de collecte France Cohortes ou pour la solution FileSender se fait au travers de protocoles validés
+                par le RSSI de l'Inserm avec des clés de chiffrement conformes au RGS v2 (Référentiel Général de Sécurité version 2). Le protocole de chiffrement TLS en dernière version est employé pour l’utilisation du protocole https.
+            </p>
+            <div class="sm-subtitle">
+                1.2. Anonymisation / Pseudonymisation
+            </div>
+            <p>
+                Les identifiants sont numériques et spécifiques à la recherche.
+                Les données d’enquête intégrées dans le système d’information France Cohortes sont pseudonymisées en stockant séparément sur les couches de collecte et d’exploitation/mise en qualité les identifiants directs et les données d’enquête. Le calcul d’un pseudonyme peut se faire de différentes façons :
+            </p>
+            <ul class="list-traits">
+                <li> Si un numéro (dit « public ») est attribué au participant au moment de l’inclusion, un nouveau pseudonyme sera généré par l’ETL (orchestrateur de flux) par l’application d’une fonction de hachage sur ce numéro initial, ceci afin de couper tous lien direct avec la donnée source ou l’environnement extérieur.</li>
+                <li> Sinon, une fonction de hachage sera appliquée sur les traits d’identité du participant (NIR, initiales et date de naissance, autres), solutions permettant de faire des chaînages /dédoublonnages avec différentes sources.</li>
+            </ul>
+            <p>
+                Les data-managers ne peuvent pas accéder simultanément aux données d’enquête et aux tables de correspondance entre pseudonyme et données directement identifiantes ou numéro public.
+            </p>
+            <p>
+                De plus les fichiers préparés pour chaque demande de traitement des données sont livrés sans données nominatives avec un numéro spécifique ‘étude’ différent des numéros ‘collecte’ et les données sont limitées à celles nécessaires pour l’objectif de l’analyse prévue et avec des précautions limitant le risque de ré-identification secondaire.
+            </p>
+            <div class="sm-subtitle">
+                1.3. Cloisonnement
+            </div>
+            <p>
+                Les données sont cloisonnées pour chaque Cohorte sur la plateforme France Cohortes de la façon suivante :
+            </p>
+            <ul class="list-traits">
+                <li>
+                    environnement de collecte de données dédié à chaque cohorte : machines virtuelles dédiées et bases de données pour chaque cohorte,
+                </li>
+                <li>
+                    bulles sécurisées de production : poste de travail virtuel permettant la mise en qualité, l’appariement, 
+                    le stockage et l’historisation. Les bases de données sont séparées et dédiées à chaque cohorte (entrepôt de 
+                    données GreenPlum). Les data manager d’une même cohorte ont accès à la même base de données, avec des droits 
+                    spécifiques pour accéder aux données directement identifiantes pour des traitements le nécessitant (extraction 
+                    pour appariement, envoi à un prestataire pour conduite d’un recueil),
+                </li>
+                <li>
+                    bulles sécurisées statistique : postes de travail virtuels dédiés à l’analyse statistique dans lesquels les 
+                    données déposées sont séparées pour chaque traitement. L’espace de stockage propre est cloisonné.
+                </li>
+            </ul>
+            <p>
+                Pour chaque cohorte, les données d’identité sont séparées des données d’enquête (base de données différentes et 
+                cloisonnées). Elles sont stockées dans la bulle sécurisée de production.
+            </p>
+            <p>
+                La table de correspondance entre les numéros d’identification est conservée dans l’espace de stockage propre 
+                du data-manager responsable de la cohorte.
+            </p>
+            <div class="sm-subtitle">
+                1.4 Contrôle des accès logiques
+            </div>
+            <p>
+                L'accès aux bases de données et extraction de données dans le système d’information France Cohortes s'effectue à 
+                distance par l’intermédiaire des bulles sécurisées de production et de statistique. L'accès à ces bulles n'est 
+                possible que par un système de double authentification de type MFA (Multi Factor Authentification). 
+                De plus les light-purple gèrent individuellement leurs propres droits d'accès en fonction des profils utilisateurs. 
+                Les profils utilisateurs suivants existent dans le système d’information France Cohortes pour les équipes des 
+                cohortes :
+            </p>
+            <ul class="list-traits">
+                <li>DataManager Responsable,</li>
+                <li>Data Manager,</li>
+                <li>Chercheur</li>
+            </ul>
+            <div class="bold">
+                Matrice Profil / Applications :
+            </div>
+            <table class="purple-table">
+                <tr>
+                    <th>PROFILS</th>
+                    <th>APPLICATION</th>
+                </tr>
+                <tr>
+                    <td class="dark-purple ">DataManager responsable</td>
+                    <td class="light-purple">
+                        - Informatica ETL (outil de contrôle qualité des données)<br>
+                        - Espace personnel sécurisé<br>
+                        - Entrepôt de données de la recherche Greenplum enquête et identité en lecture et écriture<br>
+                        - Qlik Professional Sense (outil de tableau de bord)<br>
+                        - Portail EpiConcept
+                    </td>
+                </tr>
+                <tr>
+                    <td class="dark-purple ">DataManager</td>
+                    <td class="light-purple">
+                        - Informatica ETL (outil de contrôle qualité des données)<br>
+                        - Espace personnel sécurisé<br>
+                        - Entrepôt de données de la recherche Greenplum enquête en lecture et écriture<br>
+                        - Qlik Professional Sense (outil de tableau de bord)<br>
+                        - Portail EpiConcept
+                    </td>
+                </tr>
+                <tr>
+                    <td class="dark-purple ">Chercheur</td>
+                    <td class="light-purple">
+                        - Espace personnel sécurisé
+                    </td>
+                </tr>
+            </table>
+
+            <p class="note">Le profil data-manager permet de donner l'accès à des jeux de données au profil statisticien.</p>
+            <p>
+                Les comptes utilisateurs sont créés par les administrateurs informatiques de l’Inserm. Les identifiants de 
+                connexion respectent les recommandations de la CNIL, ils sont nominatifs et imposent des mots de passe incluant 
+                au minimum 8 caractères alphanumériques, des caractères spéciaux, un deuxième facteur à usage unique 
+                (OTP: One Time Password / RFC6238) envoyé sur le téléphone portable. Un blocage intervient au bout de 3 tentatives 
+                échouées.
+            </p>
+            <div class="sm-subtitle">
+                1.5 Journalisation et traçabilité
+            </div>
+            <p>
+                L'ensemble des serveurs, pare-feu, équipements réseaux, logiciel et plateforme VPN du système d’information France Cohortes génèrent des informations de journalisation aux fins de traçabilité de la sécurité. Ils sont synchronisés en horloge via le protocole NTP pour permettre le recoupement de ces informations de journalisation pour détection et analyse d'évènements de sécurité. Ces informations de journalisation système sont complétées par les informations de journalisation applicative appropriées.
+            </p>
+            <p>
+                Pour chaque évènement, les entrées suivantes sont consignées dans les journaux : <br/>
+                -	L’utilisateur à l’origine de l’évènement, <br/>
+                -	La nature de l'évènement, <br/>
+                -	L’horodatage de l’évènement, <br/>
+                -	L’information de succès ou d'échec, <br/>
+                -	L’origine de l'évènement. <br/>
+            </p>
+            <p>
+                La traçabilité applicative est gérée directement par les light-purple accessibles via les journaux des évènements. Pour le requêteur de bases de données DBeaver, les traces sont stockées dans les bases de données qui ont l’objet de requêtes.
+            </p>
+            <p>
+            Les logs système sont stockés dans le puit de logs afin de pouvoir être analysés par l’outil SPLUNK en cas de besoin. Une journalisation de l’ensemble des actions d’administration est réalisée sur l’ensemble des équipements. Tous les journaux sont conservés, pendant 12 mois, de façon sécurisée. Ils sont accessibles pour une analyse à posteriori en cas d’investigation sur incident, de réquisition judiciaire ou d’enquête interne. Une gestion des traces générées par les équipements est mise en place. Les traces sont analysées au mieux pour produire des alertes et des rapports pertinents. Les traces sont toutes déversées en double vers un serveur de stockage de traces de type syslog externalisé. Le serveur de stockage de traces est répliqué sur un site de secours
+            </p>
+            <div class="sm-subtitle">
+                1.6 Contrôle d’intégrité
+            </div>
+            <p>
+                <span class="bold">Mesures pour l’intégrité des données transportées sur les réseaux</span><br/>
+                Le protocole TLS (Transport Layer Security) assure plusieurs fonctions vis-à-vis des données transportées et notamment une fonction de maintien de leur intégrité. Cette intégrité des données échangées est assurée par une fonction de hachage
+            </p>
+            <p>
+                <span class="bold">
+                    Mesures pour l’intégrité des données stockées sur les serveurs (y compris sauvegardes et logs)
+                </span><br/>
+                Les disques sont cryptés au montage, les images des sauvegardes chiffrées sont comparées au cours du temps pour vérifier la conservation de l’intégrité (dépend du temps de conservation des sauvegardes et du processus de centralisation).
+            </p>
+            <p>
+                <span class="bold">
+                    Mesures pour l’intégrité des données collectées (inhérente au logiciel Voozanoo)
+                </span><br/>
+                Chaque action d’un utilisateur sur une donnée (accès, création, édition, suppression, export) est loguée (qui, quand, quoi, quelle donnée, quelle valeur affectée) et stockée en base de données dans une table de “monitoring”. Cette table permet de retracer finement les actions sur les données et de repérer des comportements anormaux ou des accès indus.
+            </p>
+            <p>
+                <span class="bold">
+                    Mesures pour l’intégrité des fichiers stockés sur disque (pièces jointes)
+                </span><br/>
+                L’insertion d’un fichier génère une écriture dans la table de monitoring (voir plus haut). Il est possible de comparer la date d'écriture des fichiers et la date d’insertion dans la table de monitoring.
+            </p>
+            <div class="sm-subtitle">
+                1.7. Minimisation des données
+            </div>
+            <p>
+                Le responsable de traitement applique des mesures de minimisation des données spécifique
+                à celui-ci.
+            </p>
+            <p>
+                Il est accompagné par France Cohortes qui met en œuvre les actions suivantes : <br/>
+                -	Organisation systématique d’un atelier de sensibilisation pour les nouveaux utilisateurs, et de réunions régulières de sensibilisation aux principes généraux de la sécurité des données, dont fait partie la minimisation des données, co-construction de la politique de sécurité avec les porteurs de projets à travers un Groupe de Travail sur les systèmes d’information,<br/>
+                -	Définition de cadre commun de gouvernance des données, veillant à ce que les extractions et la mise à disposition des données à des tiers ne contiennent que les données nécessaires à l’étude, avec une attention particulière sur les données présentant de forts risques de réidentification (dates d’évènement, lieux de résidence ou de survenu d’évènement),<br/>
+                -	Cloisonnement systématique des données pour les projets à finalité différente pour éviter l’accumulation et la reconstitution des jeux de données complet.<br/>
+            </p>
+            <div class="annexe-subtitle">
+                2.	Mesures générales de sécurité du système d’information
+            </div>
+            <div class="sm-subtitle">
+                2.1. Sécurisation de l'exploitation
+            </div>
+            <p>
+                La maintenance et l’exploitation des serveurs et bases de données sont assurées par les administrateurs informatiques de France Cohortes appartenant au Département des Systèmes d’Information (DSI) de l'Inserm et son infogérant selon des processus conformes aux bonnes pratiques ITIL et ISO27001/HDS.
+            </p>
+            <p>
+                Une copie des bases de données est conservée sur la plateforme France Cohortes et le data manager y accède au travers d’une bulle sécurisée selon les droits attribués à son profil.
+                Toutes les interventions de maintenance et d'exploitation sont enregistrées dans un outil de ticketing ITSM permettant le suivi et la gestion des SLA (Service Level Agreement).
+            </p>
+            <p>
+                Les équipes d’administration et d’exploitation ont accès aux équipements hébergés au travers d’un bastion assurant la traçabilité des accès et en utilisant des processus d’authentification forte.
+            </p>
+            <p>
+                Tous les systèmes, équipements et logiciels disposent d’un support contractuel avec les fournisseurs et les éditeurs.
+            </p>
+
+            <div class="sm-subtitle">
+                2.2. Lutte contre les logiciels malveillants
+            </div>
+            <p>
+                La solution utilisée par le DSI Inserm s’appelle Cortex XDR de la société Palo Alto.
+            </p>
+            <p>
+                C’est une solution de sécurité de nouvelle génération qui permet de protéger les réseaux contre les menaces avancées. Cette solution utilise une approche de sécurité basée sur l'intelligence artificielle et l'apprentissage automatique pour détecter et répondre aux menaces en temps réel.
+            </p>
+            <p>
+                Ci-après quelques fonctionnalités de protection de Cortex XDR :
+            </p>
+            <ul class="list-traits">
+                <li>
+                    Détection et réponse des menaces en temps réel : Cortex XDR utilise des algorithmes d'apprentissage automatique pour analyser les comportements des utilisateurs, des light-purple et des systèmes afin de détecter les activités suspectes en temps réel. Lorsqu'une menace est détectée, la solution fournit des informations détaillées sur la menace, y compris son origine, son mode de propagation et les mesures à prendre pour la contrer.
+                </li>
+                <li>
+                    Réponse automatisée aux incidents de sécurité : Cortex XDR peut automatiser la réponse aux incidents de sécurité en utilisant des règles de sécurité préétablies. Lorsqu'une menace est détectée, Cortex XDR peut prendre des mesures de protection immédiates, telles que l'isolement des appareils infectés ou la suppression des fichiers malveillants.
+                </li>
+                <li>
+                    Évaluation continue de la sécurité : Cortex XDR effectue une évaluation continue de la sécurité en temps réel pour s'assurer que les systèmes sont protégés contre les menaces connues et inconnues. La solution fournit également des rapports détaillés sur l'état de la sécurité et les mesures prises pour protéger les systèmes.
+                </li>
+            </ul>
+            <p>
+                Un descriptif de la solution est disponible sur demande.
+            </p>
+
+            <div class="sm-subtitle">
+                2.3. Postes de travail virtuels
+            </div>
+            <p>
+                Les postes de travail virtuels mis à disposition des utilisateurs dans le système d’information France Cohortes sont de type VDI (virtual desktop infrastructure ou infrastructure de bureau virtuel). Il est impossible d’effectuer des copier/coller en dehors du bureau virtuel. Les postes de travail n’ont pas accès à Internet. L’utilisation d’application de type messagerie n’y est pas autorisé. Les postes bénéficient d’une protection anti-virus, antispyware de type EDR constamment à jour.            </p>
+            <p>
+                Aucun accès à internet n’est possible dans les bulles sécurisées mises en place au sein de l’infrastructure France Cohortes.
+            </p>
+
+            <div class="sm-subtitle">
+                2.4. Sauvegarde des données
+            </div>
+            <p>
+                Les sauvegardes sont effectuées de façon automatisée à minima sur une base quotidienne en horaires non ouvrés.
+            </p>
+            <p>
+                Un document regroupant la politique de sauvegarde contient les fréquences et les durées de rétention par type de données est disponible sur demande.
+            </p>
+            <p>
+                La confidentialité et l’intégrité des données sauvegardées sont assurées par les différents mécanismes suivants :
+            </p>
+            <ul class="list-traits">
+                <li>
+                    Sécurisation des données à caractère personnel (chiffrement AES256) ;
+                </li>
+                <li>
+                    Contrôle des accès logiques et physiques ;
+                </li>
+                <li>
+                    Chiffrement du transport ou liaison privées en cas d’externalisation sur un site secondaire, et le chiffrement des supports amovibles en cas d’externalisation des sauvegardes ;
+                </li>
+                <li>
+                    Operations de contrôle et gestion des incidents.
+                </li>
+            </ul>
+            <p>
+                Les rapports produits par les logiciels de sauvegarde sont vérifiés quotidiennement et conservés.
+            </p>
+            <p>
+                L’architecture de sauvegarde cible prévoit une externalisation des données de sauvegarde de France Cohortes sur un Datacenter distant de l’Inserm. Cette externalisation se fait au travers d’une liaison réseau chiffrée.
+            </p>
+            <p>
+                Il y a systématiquement deux types de sauvegarde, les sauvegardes systèmes et les sauvegardes applicatives (contenant les données).
+            </p>
+            <p>
+                Des tests mensuels de restauration aléatoires de données sont réalisés dans le but de garantir la validité des sauvegardes.
+            </p>
+            <div class="sm-subtitle">
+                2.5. Maintenance
+            </div>
+            <p>
+                La maintenance et l'exploitation des serveurs et des logiciels sont assurées par le département système d’information selon des processus conformes aux bonnes pratiques ITIL et ISO27001/HDS.
+            </p>
+            <p>
+                Toutes les interventions de maintenance sont enregistrées dans un outil ITSM permettant le suivi et la gestion des SLA (Service level Agreement). Les équipes d’administration et d’exploitation ont accès aux équipements hébergés au travers d’un bastion assurant la traçabilité des accès et en utilisant des processus d’authentification forte.
+            </p>
+            <p>
+                Tous les systèmes, équipements et logiciels disposent d'un support contractuel avec les fournisseurs et les éditeurs.
+            </p>
+            <div class="sm-subtitle">
+                2.6. Surveillance
+            </div>
+            <p>
+                L’ensemble des équipes d’intervention sont disponibles du lundi au vendredi de 7h00 à 19h00 et des permanences sont assurées en dehors de ces horaires.
+            </p>
+            <p>
+                Les systèmes informatiques sont surveillés 24h/24 par une solution de surveillance automatisée avec différents niveaux d'alertes et de notifications transmis aux responsables du SPI ainsi qu’à la direction.
+            </p>
+            <div class="sm-subtitle">
+                2.7. Sécurité des canaux informatiques (réseaux)
+            </div>
+            <p>
+                Un centre de supervision permet la remontée d'alerte en cas d'incident sur les équipements de France   Cohortes (pare-feu, serveurs, systèmes, logiciels).
+            </p>
+            <p>
+                Les administrateurs systèmes utilisent les informations locales de journalisation (équipements, light-purple) pour les opérations de diagnostic d'incidents techniques. Le RSSI de France Cohortes utilise les informations centralisées.
+            </p>
+            <p>
+                Chaque serveur (Linux ou Windows) est protégé par un pare-feu selon une politique validée par le RSSI de l’Inserm. Chaque zone de l’infrastructure est protégée par un pare-feu.
+            </p>
+            <p>
+                La politique générale est :
+            </p>
+            <ul class="list-traits">
+                <li>Les serveurs ont des filtrages stricts en entrée et en sortie.</li>
+                <li>Les pare-feu inter-zones ont des filtrages stricts, supervisés et documentés en entrée et en sortie.  </li>
+                <li>Une solution centralisée anti-virus, antispyware, EDR (Endpoint detection and response) est déployée sur l’infrastructure d’hébergement.</li>
+            </ul>
+            <p>
+                Des mécanismes de chiffrement des communications conforment RGS v2 sont déployés sur l’ensemble du réseau du système d’information afin de garantir au mieux la confidentialité des données échangées (sites web, messagerie, VPN, etc.). Cette protection concerne autant les communications limitées au réseau local que celles établies entre le réseau local et les réseaux externes.
+            </p>
+            <div class="sm-subtitle">
+                2.8. Contrôle d’accès physique
+            </div>
+            <p>
+                L'accès physique aux équipements pour le personnel France Cohortes et le prestataire d'infogérance assurant les missions d'administration et d'exploitation se fait à l'aide d'un badge nominatif. Chaque personne habilitée dispose des autorisations strictement nécessaires à son niveau de responsabilité (entrée dans le bâtiment, accès à la salle machine, etc.…).
+            </p>
+            <div class="sm-subtitle">
+                2.9. Sécurisation des matériels
+            </div>
+            <p>
+                Les sites d’hébergement de France Cohortes sont pourvus d’un périmètre sécurisé. Ce périmètre est entièrement couvert par des systèmes de vidéosurveillance, de barrières de détection, de détecteurs périmétriques sur les ouvrants inférieurs ainsi que des détecteurs volumétriques dans les zones de circulation.
+            </p>
+            <p>
+                France Cohortes dispose de deux centres de données situés à une distance suffisante l’un de l’autre pour répondre aux exigences HDS :
+                <span class="bold">Site de Montpellier</span>
+            </p>
+            <p>
+                Le CINES est un établissement classé en ZRR (Zone de Régime Restrictif). Seul le personnel explicitement autorisé dans la convention d’hébergement entre le CINES et l’Inserm a des accès physiques permanents sur ce site. Ces personnels sont soumis à une autorisation par le ministère de tutelle du CINES, chargé de la Recherche. Ce personnel doit, dans tous les cas, déposer une pièce d’identité à son arrivée qu’il récupère à son départ.
+            </p>
+            <p>
+                Toute autre personne nécessitant des accès est autorisée de manière exceptionnelle et pour une durée définie par le personnel Inserm responsable de la coordination d’exploitation entre le CINES et l’Inserm et soumise à l’autorisation de visite par le personnel de la ZRR. Ce personnel doit, dans tous les cas, déposer une pièce d’identité à son arrivée qu’il récupère à son départ. Ses déplacements au sein du bâtiment sont suivis et encadrés par le personnel en charge de la prestation pour laquelle cette personne est sur site.
+            </p>
+            <p>
+                Aucun signe distinctif ne permet de connaître la nature des travaux et équipements hébergés dans ces salles.
+            </p>
+            <p>
+                Les salles serveurs sont équipées de systèmes de climatisation redondés et de système de sécurité incendie.
+            </p>
+            <p>
+                Les réseaux informatiques sont distincts des réseaux électriques. L’alimentation électrique est protégée par des disjoncteurs différentiels conformément à la règlementation en vigueur. Les salles serveurs sont équipées d’onduleur pour le réseau électrique permettant la régulation de la tension électrique et la prise de relais temporaire de l’alimentation électrique en cas panne pour une durée permettant l’extinction des équipements selon des procédures prédéfinies.
+            </p>
+            <p class="bold">Site de Lognes (Backup du site du CINES à Montpellier)</p>
+            <p>L’externalisation des données de sauvegarde du CINES se fait au Datacenter de l’UNIF.</p>
+            <p>
+                L’UNIF (Université Numérique Ile-de-France) est, depuis 2005, la structure de mutualisation du numérique dans l’enseignement supérieur en Île-de-France. Créée par et pour les universités de la région, elle a bénéficié depuis sa création du soutien du MESRI, de la Région Île-de-France, et de la Mairie de Paris. Positionnée en aménageur du territoire francilien, elle fédère les acteurs de l’Enseignement Supérieur, de la Recherche et de l’Innovation sur des projets phares d’infrastructures, de services et de pratiques numériques, au service de tous les usagers (BIATSS, enseignants/chercheurs, étudiants).
+            </p>
+            <p>
+                Le Datacenter de l’UNIF nommé Datacenter ESR IDF / Euclide DC6 est situé à Lognes au niveau des locaux du GIPC UNIF et offre toutes les garanties d’un service prémium, de niveau TIER 3.
+            </p>
+            <ul class="list-traits">
+                <li>Sécurité 24h/24 7j/7</li>
+                <li>Taux de disponibilité de plus de 99,98 %,</li>
+                <li>PRA (Plan de Reprise d’Activité), avec un maximum de 1,6 h de coupure / an</li>
+                <li>PCA (Plan de Continuité d’Activité), avec la redondance des circuits et une autonomie assurée de 72h minimum en cas de rupture d’alimentation énergétique.</li>
+            </ul>
+            <p>
+                Il bénéfice, en outre, de la confirmation d’une certification ISO 27001 particulièrement intéressante pour les établissements effectuant des recherches sur la santé et d’une certification HDS, données de santé, depuis 2024.
+            </p>
+            <div class="sm-subtitle">
+                2.10. Éloignement des sources de risques
+            </div>
+            <p>
+                Les procédures et critères d’analyse d’impact (DPIA) sont définis et intégrés dans le système du management de la plateforme HDS de l’Inserm.
+            </p>
+            <p>
+                L'évaluation des risques fait également partie des processus de mise en œuvre de la protection des données par le biais de mesures techniques et organisationnelles (TOM) où le risque est évalué par rapport aux traitements de données personnelles.
+            </p>
+            <p>
+                Enfin, l'évaluation des risques fait également partie des processus définis concernant la gestion des violations de données.
+            </p>
+            <div class="sm-subtitle">
+                2.11. Protection contre les sources de risques non humaines
+            </div>
+            <p>
+                Des moyens de détection et protection de l’incendie sont mis en place sur les sites de France Cohortes et de l’Inserm et répondent aux exigences de niveau Tiers 3 des DataCenters (détecteurs reliés à une console centrale, extincteurs révisés trimestriellement, portes coupe-feu résistantes 3h…). Les salles serveur sont équipées de climatisation redondée et d’un système de contrôle de température pouvant émettre des alarmes. Les systèmes de climatisation sont régulièrement contrôlés (protection de l’aspiration externe, détection des fumées, vannes automatiques, filtres, liquide de refroidissement). Elles sont également équipées de systèmes de détection de fuites, d’humidité et d’inondation reliés à une console centrale. Le câblage des télécommunications est séparé du câblage électrique afin d’éviter les perturbations. Les équipements sensibles sont protégés contre les surtensions à l’aide d’onduleurs et de batteries qui fournissent suffisamment d’énergie pour gérer un arrêt ordonné. Des générateurs électriques permettent de fournir de l’électricité en cas de panne de courant de longue durée. Onduleurs et générateurs sont testés régulièrement pour vérifier leur bon état de fonctionnement.
+            </p>
+            <div class="annexe-subtitle">3.	Mesures organisationnelles</div>
+            <div class="annexe-subtitle">
+                3.1. Organisation et gestion de la politique de protection de la vie privée
+            </div>
+            <p>
+                France Cohortes dispose d’une charte décrivant les principes qui régissent l’utilisation de ses ressources informatiques, en accord avec la loi « Informatique et Libertés » et le Règlement général sur la protection des données (RGPD). Elle s’adresse à toute personne ayant un droit d’accès à ces ressources, qu’il s’agisse de personnel de l’établissement ou de collaborateur / intervenant externe. Ce document est annexé au règlement intérieur de l’Inserm.
+            </p>
+            <div class="annexe-subtitle">
+                3.2. Gestion des risques
+            </div>
+            <p>
+            Initialement une analyse des risques pour le système d’information des cohortes a été réalisée selon la méthode ISO 27005. Cette analyse des risques a permis de construire une Politique de Sécurité du système d'information et d'organiser les procédures de gestion des données sur un principe type SMSI (Système de Management de la Sécurité de l'Information). A chaque nouvelle enquête, les mesures de sécurité et les procédures mises en place ainsi que les bonnes pratiques en matière de sécurité sont systématiquement contrôlées pour vérifier leur adéquation avec les besoins puis implémentées.
+            </p>
+            <div class="annexe-subtitle">
+                3.3. Gestion des projets
+            </div>
+            <p>
+            Chaque nouveau projet intégrant France Cohorte bénéficie d’une session de formation/sensibilisation des équipes qui comprend une information/formation sur les outils mis à disposition, une sensibilisation aux mesures de sécurité informatique et en matière de protection des données personnelles (en lien avec le ou les référentiels applicables, SNDS, EDS, HDS, etc.) et une sensibilisation aux principes FAIR (données Faciles à trouver, Accessibles, Interopérables, Réutilisables) dans le respects de la confidentialité des données et de la vie privée des participants.
+            </p>
+            <div class="annexe-subtitle">
+                3.4. Gestion des incidents de sécurité et les violations de données
+            </div>
+            <p>
+                Les utilisateurs du système d’information et les employés devront notifier toute violation de données personnelles qu'ils constatent sans délai excessif au délégué à la protection des données (DPO). Le DPO notifiera ensuite la CNIL (Commission Nationale de l'informatique et des libertés) au plus tard 72 heures après en avoir pris connaissance. Si la violation n'est pas susceptible d'entraîner un risque élevé pour les droits et libertés des personnes physiques, la notification peut intervenir après 72 heures mais devra être accompagnée des raisons expliquant ce retard.
+            </p>
+            <p>
+                La notification comprendra au moins :
+            </p>
+            <ul class="list-traits">
+                <li>
+                    Une description de la nature de la violation des données personnelles, y compris les catégories et le nombre approximatif de personnes concernées, ainsi que les catégories et le nombre approximatif d'enregistrements de données personnelles concernés ;
+                </li>
+                <li>
+                    Le nom et les coordonnées du DPO ou d'un autre point de contact où des informations supplémentaires peuvent être obtenues ;
+                </li>
+                <li>
+                    Une description des conséquences probables de la violation des données personnelles ;
+                </li>
+                <li>
+                    Une description des mesures prises ou proposées par l’Inserm pour remédier à la violation des données à caractère personnel, y compris, le cas échéant, des mesures visant à atténuer ses éventuels effets négatifs.
+                </li>
+            </ul>
+            <p>
+                En cas de violation des données personnelles, l’Inserm notifie le responsable de traitement dans les meilleurs délais après en avoir pris connaissance.
+            </p>
+            <p>
+            En outre, lorsque la violation des données personnelles est susceptible d'entraîner un risque élevé pour les droits et libertés des personnes physiques, l’Inserm communiquera la violation à la personne concernée sans délai excessif.
+            </p>
+            <p>
+                La communication aux personnes concernées ne sera pas requise si l'une des conditions suivantes est remplie :
+            </p>
+            <ul>
+                <li>
+                    L’Inserm a mis en œuvre des mesures de protection techniques et organisationnelles appropriées qui ont été appliquées à la personne concernée par la violation ;
+                </li>
+                <li>
+                    L’Inserm a pris des mesures ultérieures pour s'assurer que le risque élevé n'est plus susceptible de se matérialiser ;
+                </li>
+                <li>
+                    Si la communication aux personnes concernées implique un effort disproportionné. Dans ce cas, une communication publique ou une mesure similaire permettant d'informer les personnes concernées de manière tout aussi efficace doit être mise en place.
+                </li>
+            </ul>
+            <p>
+                Dans le système d’information France Cohortes, la détection de violation des données est réalisée via les remontés à chaud de la supervision du SI, du SOC (Centre Opérationnel de Sécurité) et par les procédures mises en place pour l’exploitation du SI. Si une violation des données est constatée par les équipes, l’information doit être remontée au responsable de traitement de la cohorte avec les éléments nécessaires dans les plus brefs délais. Le responsable de traitement dispose de 72h pour notifier la CNIL sur son site dédié (https://www.cnil.fr/fr/notifier-une-violation-de-donneespersonnelles) et se doit d’informer les personnes concernées par le moyen de communication qu’elle juge approprié.
+            </p>
+            <div class="annexe-subtitle">
+                3.5. Gestion des personnels
+            </div>
+            <p>
+                L’accès au système d’information France Cohortes est limité aux utilisateurs autorisés (login et mot de passe). Les comptes sont détruits au départ des personnels.
+            </p>
+            <div class="annexe-subtitle">
+                3.6. Gestion des tiers accédant aux données : Relation avec les tiers.
+            </div>
+            <p>
+                Toute mise à disposition des données des cohortes sera autorisée préalablement par le responsable du traitement. France Cohortes sera notifié préalablement des personnes nommément autorisées à accéder au système d’information.
+            </p>
+            <p>
+                France Cohortes procédera systématiquement à une vérification de la conformité réglementaire de toutes les demandes de mise à disposition des données des cohortes qu’elle héberge ainsi que des conditions d’hébergement des données lorsqu’elles ne sont pas traitées dans une bulle sécurisée du SI France Cohortes.
+            </p>
+            <p>
+                La demande pourra faire l’objet d’une évaluation par comité scientifique constitué par le responsable de traitement de la cohorte concernée.
+            </p>
+            <p>
+                Ces éléments seront systématiquement documentés dans une convention de mise à disposition de données.
+            </p>
+            <br/> <br/> <br/> <br/> <br/>
+            <div class="annexe-title">
+                4.	Liste des sous-traitants autorisés
+            </div>
+            <div class="annexe-subtitle">
+                4.1. Identification des sous-traitants
+            </div>
+            <table class="purple-table">
+                <tr>
+                    <th>Nom du sous-traitant</th>
+                    <th>Périmètre de la sous-traitance =<br/> tâche(s) soustraitée(s)</th>
+                    <th>Durée du contrat</th>
+                </tr>
+                <tr>
+                    <td class="dark-purple">CompuGroup Médical France</td>
+                    <td class="light-purple">
+                        Maintien en condition opérationnelle du système d’information de France Cohortes et Gestion des utilisateurs de l’annuaire active directory du système d’information
+                    </td>
+                    <td class="light-purple">28-06-2022 au 27-06-2026</td>
+                </tr>
+            </table>
+
+            <div class="annexe-subtitle">
+                4.2. Identification et description des processus de traitement des données impliquant un sous-traitant
+            </div>
+            <table class="purple-table">
+                <tr>
+                    <th>Sous-traitant</th>
+                    <th>Processus </th>
+                    <th>Description détaillée du processus</th>
+                    <th>Support des données concernées</th>
+                </tr>
+                <tr>
+                    <td class="dark-purple ">CompuGroup Médical France</td>
+                    <td class="light-purple">
+                        Gestion des utilisateurs de l’annuaire active directory du système d’information
+                    </td>
+                    <td class="light-purple">
+                    Création, modification, suppression des identifiants utilisateurs
+                    </td>
+                    <td class="light-purple">
+                        Annuaire active directoryPortail de collecte Portail ITSM Matrix 42
+                    </td>
+                </tr>
+            </table>
+        </div>
+    {% endif %}
+</div>
+
+<script type="text/php">
+    if (isset($pdf)) {
+        $pdf->page_script('
+            $font = $fontMetrics->get_font("Arial", "normal");
+            $size = 10;
+            $pdf->text(520, 820, "Page $PAGE_NUM / $PAGE_COUNT", $font, $size);
+        ');
+    }
+</script>
+
+</body>
+</html>

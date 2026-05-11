@@ -1,0 +1,288 @@
+{
+  "global": {
+    "server_error": "Server error : ",
+    "expired_token": "Expired token !",
+    "unauthorized_key": "Unauthorized key : ",
+    "user_not_authenticated": "User not authenticated.",
+    "missing_provider_method": "The provider method is missing for the requested operation.",
+    "required_id_profile": "Profile ID is required!",
+    "validation_error": "Validation error",
+    "update_success": "Successfully updated.",
+    "sent_token": "Token sent successfully.",
+    "missed_token": "Activation token is missing.",
+    "missed_validation_token": "Validation token is missing.",
+    "account_activated": "Account successfully activated.",
+    "already_has_valid_token": "Please check your inbox. You already have a valid token!",
+    "authentication_required": "Authentication required",
+    "email_invalid": "Please use a professional email address.",
+    "email_validated": "Email successfully validated",
+    "required_data_missing": "Required data is missing.",
+    "error_occurred": "An error occurred: ",
+    "invalid_data_format": "Invalid data format.",
+    "catch_exeption": "An error occurred. Please try again later.",
+    "user_unauthorized": "You are not authorized to perform this action.",
+    "user_not_found": "User not found.",
+    "user_already_exists": "This user already exists.",
+    "researcher_not_found": "Researcher not found.",
+    "researcher_already_exists": "This researcher already exists.",
+    "invalid_keys": "Unauthorized keys detected.",
+    "structure_not_found": "Affiliated structure not found.",
+    "status_not_found": "Status not found.",
+    "application_not_found": "Application not found.",
+    "request_not_found": "Request not found.",
+    "comment_not_found": "Comment not found.",
+    "request_not_yet_evaluate": "You haven't evaluated this request yet.",
+    "request_not_yet_decited": "No decision has been made yet for this request.",
+    "cohort_not_found": "Cohort not found.",
+    "cohort_already_exists": "A cohort with this name already exists.",
+    "invalid_file_type": "Unauthorized file type.",
+    "committee_not_found": "Committee not found.",
+    "data_category_not_found": "Data category not found.",
+    "document_not_found": "Document not found.",
+    "email_exists": "A user with this email already exists.",
+    "operator_not_found": "Operator not found.",
+    "operator_already_exists": "An operator with this name already exists.",
+    "operator_cohort_already_exists": "The user is already an operator in this cohort.",
+    "file_type_not_supported": "Unsupported file type. Accepted formats: PDF, images, DOC, DOCX, TXT.",
+    "email_superadmin_error": "The email address belongs to a super administrator.",
+    "structure_invalid_designation": "The entered designation is not allowed. Please choose another name.",
+    "error_interne":"An internal error has occurred.",
+    "invalid_email_format": "The email format is invalid.",
+    "contact_success": "Your message has been successfully submitted.",
+    "captcha_validation_failed":  "Captcha validation failed",
+    "role_sync_error": "Error while synchronizing the role for user %id%",
+    "role_assignment_researcher_error": "Error while assigning the researcher role to user %id%"
+  },
+   "fields": {
+    "firstName": "First name",
+    "lastName": "Last name"
+  },
+  "validation": {
+    "min_length": "%label% must contain at least %ruleValue% characters.",
+    "max_length": "%label% must contain at most %ruleValue% characters.",
+    "no_special_chars": "%label% contains invalid characters."
+  },
+  "param_missing": {
+    "application_id": "Missing parameter: \"applicationId\".",
+    "application_id_required": "Application ID is required",
+    "text": "Missing parameter: \"text\".",
+    "is_favorable": "Missing parameter: \"isFavorable\".",
+    "note": "Missing parameter: \"note\".",
+    "user_id": "Missing parameter: \"userId\".",
+    "status": "Missing parameter: \"status\".",
+    "researcher_id": "Missing parameter: \"researcherId\".",
+    "structure_id": "Missing parameter: \"structureId\".",
+    "role": "Missing parameter: \"role\".",
+    "email": "Missing parameter: \"email\".",
+    "password": "Missing parameter: \"password\".",
+    "first_name": "Missing parameter: \"firstName\".",
+    "last_name": "Missing parameter: \"lastName\".",
+    "institution": "Missing parameter: \"institution\".",
+    "message": "Message is required!",
+    "id": "Missing ID",
+    "request": "Missing request ID."
+  },
+  "param_invalid": {
+    "user_ids_committee_ids_array": "The fields userIds and committeeIds must be arrays.",
+    "transmitted_at": "The parameter 'transmitteDataAt' is not a valid date (expected format: ISO 8601).",
+    "since": "The 'since' parameter is not a valid date in ISO 8601 format.",
+    "order_by": "The 'orderBy' field contains an invalid value.",
+    "direction": "The 'direction' field contains an invalid value."
+  },
+  "auth": {
+  "login": {
+    "invalid_credentials": "Invalid credentials.",
+    "account_not_active": "Your account has not been activated yet.",
+    "email_password_required": "Email and password are required"
+    }
+  },
+  "administrator": {
+    "validate_researcher_account": "Researcher account successfully validated.",
+    "edit_administrator": {
+      "administrator_updated": "Administrator successfully updated.",
+      "administrator_created": "Administrator successfully created."
+    },
+    "archive_administrator": "Administrator successfully deleted.",
+    "archive_administrator_error": "An error occurred while archiving the administrator: "
+  },
+  "affiliated_structure": {
+    "upsert_affiliated_structure": {
+      "structure_created": "Affiliated structure successfully created.",
+      "structure_updated": "Affiliated structure successfully updated."
+    },
+    "archive_structure": {
+      "structure_deleted": "Affiliated structure successfully deleted.",
+      "delete_row_other": "This field cannot be deleted.",
+      "delete_active_operators": "Active, non-archived operators are still assigned to this structure.",
+      "archive_structure_error": "An error occurred while archiving the affiliated structure: "
+    },
+    "affiliated_structure_not_found": "No affiliated structure found with the ID: "
+  },
+  "application": {
+    "application_id_required": "Please provide the request ID.",
+    "application_not_found": "No application found with this ID.",
+    "application_pending": "\"The application is still being processed. No additional information has been added yet.\"\n",
+    "application_unauthorized": "You are not authorized to access this application.",
+    "get_doi_reference": {
+      "missed_doi": "Publication DOI is missing.",
+      "missed_title": "Title not found.",
+      "success_title_return": "Publication title successfully retrieved."
+    },
+    "post_decision": {
+      "decision_already_taken": "A decision has already been made for this request.",
+      "success_decision_sent": "Decision successfully submitted."
+    },
+    "post_comments": {
+      "success_comments_sent": "Your comment(s) have been sent successfully."
+    },
+    "assign_application": {
+      "invalid_status": "Assignment is only allowed for the statuses: 'Instruction', 'Submitted', 'Under evaluation', 'Additional information requested', or 'Validated'.",
+      "success_assign_application": "Request successfully assigned."
+    },
+    "post_evaluation": {
+      "already_decided": "This request cannot be evaluated, a decision has already been made.",
+      "no_assignment": "No assignment activity for evaluation.",
+      "already_evaluated": "You have already evaluated this request.",
+      "success": "Evaluation successfully added."
+    },
+    "post_complement": {
+      "invalid_status": "Assignment is only allowed for status 'Under evaluation'.",
+      "success": "Request successfully sent."
+    },
+    "eligibility_study": "Eligibility study successfully completed.",
+    "send_to_evaluation": "The request has successfully moved to the evaluation stage.",
+    "cant_send_to_evaluation": "The request cannot be sent for evaluation because some required fields are missing. Please move the request to the instruction step first so that the project’s researchers can complete these fields",
+    "upsert_application": {
+      "invalid_publications_json": "The 'publications' field must contain a valid JSON.",
+      "application_draft_saved": "Request successfully saved as a draft, you can return to it later.",
+      "application_sent": "Request successfully submitted.",
+      "invalid_length_constraints": "Some fields do not respect length constraints",
+      "field_too_long": "The field '%field%' cannot exceed %max% characters."
+    },
+    "add_comment": "Comment(s) successfully added.",
+    "resolve_comment": {
+      "reference_required": "No reference provided.",
+      "no_comments_found": "No comment found with this reference.",
+      "comments_resolved": "Comment(s) resolved."
+    },
+    "confirm_data_transmission": "Data successfully submitted.",
+    "delete_application": {
+      "application_removed": "Application successfully deleted.",
+      "application_draft_not_allowed": "Deletion is only allowed for draft applications.",
+      "researcher_not_authorized": "You are not authorized to delete this application."
+    },
+    "steps": {
+      "resubmission_request": "Resubmission for additional information"
+    },
+    "message": {
+      "notification": {
+        "notification_not_found": "No notification with this identifier.",
+        "resolve_notification": "Notification(s) resolved successfully."
+      }
+    }
+  },
+  "cohort": {
+    "cohort_id_required": "Cohort ID is required !",
+    "cohort_not_found": "The cohort does not exist.",
+    "upsert_cohort": {
+      "cohort_created": "Cohort successfully created.",
+      "cohort_updated": "Cohort successfully updated.",
+      "name_required": "Name is required to create a new cohort."
+    },
+    "delete_cohort": {
+      "cohort_archived": "Cohort successfully archived.",
+      "active_request_in_progress": "Archiving not possible: active requests are still in progress.",
+      "archive_cohort_error": "An error occurred while archiving the cohort: "
+    },
+    "assign_admin": {
+      "assignment_type_invalid": "Unrecognized assignment type.",
+      "no_cohorts_provided": "No cohort provided for assignment.",
+      "admins_assigned_to_cohort": "Administrator(s) successfully assigned.",
+      "cohorts_assigned_to_admin": "Cohort(s) successfully assigned.",
+      "firstname_required": "First name is required.",
+      "lastname_required": "Last name is required.",
+      "email_required": "Email is required."
+    }
+  },
+  "committee": {
+    "committee_id_required": "Committee Id is required !",
+    "non_existent_committee": "The committee does not exist!",
+    "non_existent_committee_by_id": "No committee exists with the given ID: ",
+    "edit_committee": {
+      "name_required": "Name is required to create a new committee.",
+      "duplicate_committee_name": "An active committee with this name already exists.",
+      "committee_created": "Committee successfully created",
+      "committee_updated": "Committee successfully updated."
+    },
+    "delete_committee": "Committee successfully deleted.",
+    "archive_committee_error": "An error occurred while archiving the committee: ",
+    "affect_operators": {
+      "all_members_removed": "All operators have been removed from the committee.",
+      "members_assigned": "Operator(s) assigned to the committee."
+    }
+  },
+  "data_category": {
+    "upsert_data_category": {
+      "name_required_for_creation": "Name is required to create a new data category.",
+      "data_category_duplicate": "An active data category with this name already exists.",
+      "data_category_updated": "Data category successfully updated.",
+      "data_category_created": "Data category successfully created."
+    },
+    "block_archive_data_category": "This data category cannot be deleted while an application is associated with it.",
+    "archive_data_category": "Data category successfully deleted."
+  },
+  "document": {
+    "upload_document": {
+      "document_type_required": "Please select a document type.",
+      "upload_type_required": "Please select an upload type.",
+      "document_type_not_found": "Document type does not exist.",
+      "cohort_or_application_id_missing": "Cohort/Application ID missing.",
+      "document_uploaded": "Document successfully uploaded.",
+      "file_too_large": "The file must not exceed %maxSize%."
+    },
+    "delete_document": "Document successfully deleted.",
+    "missing_document_id": "Document ID is missing.",
+    "no_documents": "No documents to download!"
+  },
+  "message": {
+    "message_add": "Message successfully saved."
+  },
+  "operator": {
+    "edit_operator": {
+      "all_affiliations_removed": "All affiliations have been removed.",
+      "all_committees_removed": "All committees have been removed.",
+      "operator_saved": "Operator successfully saved."
+    },
+    "archive_operator": "Operator successfully deleted.",
+    "archive_operator_error": "An error occurred while archiving the operator: ",
+    "affect_to_committee": {
+      "operator_assigned_to_committee": "Operator successfully assigned to the committee."
+    }
+  },
+  "password": {
+    "password_reset_request": "Email successfully sent.",
+    "password_change": "Password saved successfully."
+  },
+  "theme": {
+    "upsert_theme": {
+      "theme_created": "Theme successfully created.",
+      "theme_updated": "Theme successfully updated."
+    },
+    "archive_theme": "Theme successfully archived.",
+    "block_archive_theme": "This theme cannot be deleted while an application is associated with it.",
+    "delete_theme": "Theme successfully deleted.",
+    "theme_not_found": "Theme not found.",
+    "theme_id_required": "Theme ID is required"
+  },
+  "type_document": {
+    "upsert_type": {
+      "type_document_created": "Document type successfully created.",
+      "type_document_updated": "Document type successfully updated."
+    },
+    "archive_type_document": "Document type successfully deleted.",
+    "block_archive_type_document": "This document type cannot be deleted while a document is associated with it.",
+    "id_required": "Document type ID is required.",
+    "not_found": "Document type ID not found."
+  },
+  "user_register": "User successfully registered."
+}

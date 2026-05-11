@@ -1,0 +1,20 @@
+RewriteEngine on
+SetEnvIfNoCase User-Agent .*mj12bot.* bad_bot
+
+
+Order Allow,Deny
+Allow from all
+Deny from env=bad_bot
+
+RewriteOptions inherit
+
+RewriteCond %{REQUEST_URI} !^/public/
+
+RewriteRule ^(.*)$ /public/$1 [L]
+
+RewriteCond %{HTTPS} off
+
+RewriteCond %{HTTP:X-Forwarded-SSL} !on
+
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]

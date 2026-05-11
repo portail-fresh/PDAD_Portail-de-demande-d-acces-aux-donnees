@@ -1,0 +1,289 @@
+{
+  "global": {
+    "server_error": "Erreur serveur :",
+    "expired_token": "Token expiré !",
+    "unauthorized_key": "Clé non autorisée : ",
+    "user_not_authenticated": "Utilisateur non connecté",
+    "missing_provider_method": "Aucune méthode de provider définie pour l’opération.",
+    "required_id_profile": "L'ID profile d'intervenant est requis !",
+    "validation_error": "Erreur de validation",
+    "update_success": "Modification effectuée avec succès",
+    "sent_token": "Token envoyé avec succès.",
+    "missed_token": "Token d’activation manquant.",
+    "missed_validation_token": "Token de validation manquant.",
+    "account_activated": "Compte activé avec succès.",
+    "already_has_valid_token": "Merci de verifier votre boite mail, vous avez deja un token valide !",
+    "authentication_required": "Authentification requise",
+    "email_invalid": "Veuillez utiliser une adresse email professionnelle.",
+    "email_validated": "Email validé avec succès.",
+    "required_data_missing": "Données requises manquantes",
+    "error_occurred": "Une erreur s'est produite : ",
+    "invalid_data_format": "Format de données invalide",
+    "catch_exeption": "Une erreur est survenue. Veuillez réessayer plus tard.",
+    "user_unauthorized": "Vous n'êtes pas autorisé à effectuer cette action.",
+    "user_not_found": "Utilisateur non trouvé.",
+    "user_already_exists": "Cet utilisateur existe déjà.",
+    "researcher_not_found": "Chercheur introuvable.",
+    "researcher_already_exists": "Ce chercheur existe déjà.",
+    "invalid_keys": "Clés non autorisées détectées :",
+    "structure_not_found": "Structure de rattachement non trouvée.",
+    "status_not_found": "Statut non trouvé.",
+    "application_not_found": "Application n'existe pas.",
+    "request_not_found": "Demande introuvable.",
+    "comment_not_found": "Commentaire non trouvé.",
+    "request_not_yet_evaluate": "Vous n'avez pas encore évalué cette demande",
+    "request_not_yet_decited": "Aucune décision n'a encore été prise pour cette demande.",
+    "cohort_not_found": "Cohorte introuvable.",
+    "cohort_already_exists": "Une cohorte avec ce nom existe déjà.",
+    "invalid_file_type": "Type de fichier non autorisé",
+    "committee_not_found": "Comité introuvable.",
+    "data_category_not_found": "Catégorie de donnée introuvable.",
+    "document_not_found": "Document introuvable.",
+    "email_exists": "Un utilisateur avec cet email existe déjà.",
+    "operator_not_found": "Intervenant introuvable.",
+    "operator_cohort_already_exists": "Cet utilisateur est déjà enregistré comme intervenant dans cette cohorte.",
+    "operator_already_exists": "Un intervenant avec ce nom existe déjà.",
+    "file_type_not_supported": "Type de fichier non autorisé. Formats acceptés : PDF, images, DOC, DOCX, TXT.",
+    "email_superadmin_error": "L'adresse email appartient à un super administrateur.",
+    "structure_invalid_designation": "La désignation saisie n’est pas autorisée. Veuillez choisir un autre nom.",
+    "error_interne":"Une erreur interne est survenue.",
+    "invalid_email_format": "Le format de l'adresse email est invalide.",
+    "contact_success": "Votre message a été transmis avec succès.",
+    "captcha_validation_failed":  "Échec de la validation du captcha",
+    "role_sync_error": "Erreur lors de la synchronisation du rôle pour l’utilisateur %id%",
+    "role_assignment_researcher_error": "Erreur lors de l’attribution du rôle chercheur pour l’utilisateur %id%"
+  },
+  "fields": {
+    "firstName": "Prénom",
+    "lastName": "Nom"
+  },
+  "validation": {
+    "min_length": "%label% doit contenir au moins %ruleValue% caractères.",
+    "max_length": "%label% doit contenir au plus %ruleValue% caractères.",
+    "no_special_chars": "%label% contient des caractères non autorisés.",
+    "only_digits": "%label%  doit contenir uniquement des chiffres."
+  },
+  "param_missing": {
+    "application_id": "Le paramètre \"applicationId\" est manquant.",
+    "application_id_required": "Id de l\\'application obligatoire",
+    "text": "Le paramètre \"text\" est manquant.",
+    "is_favorable": "Le paramètre \"isFavorable\" est manquant.",
+    "note": "Le paramètre \"note\" est manquant.",
+    "user_id": "Le paramètre \"userId\" est manquant.",
+    "status": "Le paramètre \"status\" est manquant.",
+    "researcher_id": "Le paramètre \"researcherId\" est manquant.",
+    "structure_id": "Le paramètre \"structureId\" est manquant.",
+    "role": "Le paramètre \"role\" est manquant.",
+    "email": "Le paramètre \"email\" est manquant.",
+    "password": "Le paramètre \"password\" est manquant.",
+    "first_name": "Le paramètre \"firstName\" est manquant.",
+    "last_name": "Le paramètre \"lastName\" est manquant.",
+    "institution": "Le paramètre \"institution\" est manquant.",
+    "message": "Message requis!",
+    "id": "ID manquant",
+    "request": "ID de la demande manquant"
+  },
+  "param_invalid": {
+    "user_ids_committee_ids_array": "Les champs userIds et committeeIds doivent être des tableaux.",
+    "transmitted_at": "Le paramètre 'transmitteDataAt' n'est pas une date valide (format ISO 8601 attendu).",
+    "since": "Le paramètre 'since' n'est pas une date valide au format ISO 8601.",
+    "invalid_email": "Format d\\'email invalide",
+    "order_by": "Le champ 'orderBy' contient une valeur non valide.",
+    "direction": "Le champ 'direction' contient une valeur non valide."
+  },
+  "auth": {
+    "login": {
+      "invalid_credentials": "Identifiants invalides.",
+      "account_not_active": "Votre compte n'a pas encore été activé.",
+      "email_password_required": "Email et mot de passe sont requis"
+    }
+  },
+  "administrator": {
+    "validate_researcher_account": "Compte chercheur validé avec succès.",
+    "edit_administrator": {
+      "administrator_updated": "Administrateur mis à jour avec succès.",
+      "administrator_created": "Administrateur créé avec succès."
+    },
+    "archive_administrator": "L'administrateur a été supprimé avec succès.",
+    "archive_administrator_error": "Une erreur s'est produite lors de l'archifage de l'administrateur : "
+  },
+  "affiliated_structure": {
+    "upsert_affiliated_structure": {
+      "structure_created": "Structure de rattachement créée avec succès.",
+      "structure_updated": "Structure de rattachement modifiée avec succès."
+    },
+    "archive_structure": {
+      "structure_deleted": "Structure de rattachement a été supprimée avec succès.",
+      "delete_row_other": "Ce champs ne peut pas être supprimer.",
+      "delete_active_operators": "Des intervenants actives non archivés sont encore rattachés à cette structure.",
+      "archive_structure_error": "Une erreur s'est produite lors de l'archifage de la structure de rattachement : "
+    },
+    "affiliated_structure_not_found": "Aucune affiliation trouvée avec l\\'identifiant : "
+  },
+  "application": {
+    "application_id_required": "Veuillez renseigner l'identifiant de la demande.",
+    "application_not_found": "Aucune application trouvée avec cet identifiant.",
+    "application_pending": "La demande est toujours en cours de traitement. Aucun complément n’a encore été ajouté",
+    "application_unauthorized": "Vous n\\'êtes pas autorisé à accéder à cette demande",
+    "get_doi_reference": {
+      "missed_doi": "Doi de la publication manquant.",
+      "missed_title": "Titre introuvable.",
+      "success_title_return": "Titre de la publication retourné avec succès."
+    },
+    "post_decision": {
+      "decision_already_taken": "Une décision a déjà été prise pour cette demande.",
+      "success_decision_sent": "Décision prise avec succès."
+    },
+    "post_comments": {
+      "success_comments_sent": "Vos commentaire(s) ont été envoyé(s) avec succès."
+    },
+    "assign_application": {
+      "invalid_status": "L'assignation n'est autorisée que pour les statuts 'En instruction' ou 'soumis' ou 'En évaluation' ou 'Complément(s) demandé(s)' ou 'validé'.",
+      "success_assign_application": "Demande assignée avec succès."
+    },
+    "post_evaluation": {
+      "already_decided": "Cette demande ne peut pas être évaluée, une décision a déjà été prise.",
+      "no_assignment": "Aucune activité d’assignation pour évaluation.",
+      "already_evaluated": "Vous avez déjà évalué cette demande.",
+      "success": "Évaluation ajoutée avec succès."
+    },
+    "post_complement": {
+      "invalid_status": "L'assignation n'est autorisée que pour le statut 'En évaluation'.",
+      "success": "Demande envoyée avec succès."
+    },
+    "eligibility_study": "Étude d'éligibilité effectuée avec succès.",
+    "send_to_evaluation": "La demande est passée à l’évaluation avec succès.",
+    "cant_send_to_evaluation": "La demande ne peut pas passer en évaluation, car il y a des champs obligatoires non remplis dans le formulaire de demande. Veuillez passer la demande en instruction d'abord pour faire compléter ces champs aux chercheurs porteurs du projet.",
+    "upsert_application": {
+      "invalid_publications_json": "Le champ 'publications' doit contenir un JSON valide.",
+      "application_draft_saved": "Demande enregistrée avec succès, vous pouvez y revenir quand nécessaire",
+      "application_sent": "Demande envoyée avec succès",
+      "invalid_length_constraints": "Certains champs ne respectent pas les contraintes de longueur",
+      "field_too_long": "Le champ '%field%' ne peut pas dépasser %max% caractères."
+    },
+    "add_comment": "Commentaire(s) ajouté(s) avec succès.",
+    "resolve_comment": {
+      "reference_required": "Aucune référence renseignée.",
+      "no_comments_found": "Aucun commentaire avec cette référence.",
+      "comments_resolved": "Commentaire(s) résolu(s)."
+    },
+    "confirm_data_transmission": "Données soumises avec succès.",
+    "delete_application": {
+      "application_removed": "Application supprimée avec succès.",
+      "application_draft_not_allowed": "La suppression est autorisée uniquement pour les applications en brouillon.",
+      "researcher_not_authorized": "Vous n’êtes pas autorisé à supprimer cette application."
+    },
+    "steps": {
+      "resubmission_request": "Remise en instruction pour demande de compléments"
+    },
+    "message": {
+      "notification": {
+        "notification_not_found": "Aucune notification avec cet identifiant.",
+        "resolve_notification": "Notification(s) résolue(s) avec succès."
+      }
+    }
+  },
+  "cohort": {
+    "cohort_id_required": "L'ID de la cohorte est requis !",
+    "cohort_not_found": "La cohorte n'existe pas",
+    "upsert_cohort": {
+      "cohort_created": "Cohorte créée avec succès.",
+      "cohort_updated": "Cohorte mise à jour avec succès.",
+      "name_required": "Nom requis pour créer une nouvelle cohorte"
+    },
+    "delete_cohort": {
+      "cohort_archived": "La cohorte a été archivée avec succès.",
+      "active_request_in_progress": "Impossible d’archiver : des demandes actives sont encore en cours.",
+      "archive_cohort_error": "Une erreur s'est produite lors de l'archifage de la cohorte : "
+
+    },
+    "assign_admin": {
+      "assignment_type_invalid": "Type d’assignation non reconnu.",
+      "no_cohorts_provided": "Aucun cohort trouvé pour l'assignement.",
+      "admins_assigned_to_cohort": "Administrateur(s) assigné(s) avec succès.",
+      "cohorts_assigned_to_admin": "Cohorte(s) assigné(s) avec succès.",
+      "firstname_required": "Prénom obligatoire.",
+      "lastname_required": "Nom obligatoire.",
+      "email_required": "Email obligatoire."
+    }
+  },
+  "committee": {
+    "committee_id_required": "L'ID du comité est requis !",
+    "non_existent_committee": "Le comité n'existe pas !",
+    "non_existent_committee_by_id": "Aucun comité avec l\\'identifiant : ",
+    "edit_committee": {
+      "name_required": "Nom requis pour créer une nouvelle comité.",
+      "duplicate_committee_name": "Un comité actif avec ce nom existe déjà.",
+      "committee_created": "Comité créé avec succès.",
+      "committee_updated": "Comité mis à jour avec succès."
+    },
+    "delete_committee": "Le comité a été supprimé avec succès.",
+    "archive_committee_error": "Une erreur s'est produite lors de l'archifage du comité : ",
+    "affect_operators": {
+      "all_members_removed": "Tous les intervenants ont été retirés du comité.",
+      "members_assigned": "Intervenant(s) affecté(s) à la comité."
+    }
+  },
+  "data_category": {
+    "upsert_data_category": {
+      "name_required_for_creation": "Nom requis pour créer une nouvelle catégorie de donnée.",
+      "data_category_duplicate": "Une catégorie de donnée active avec ce nom existe déjà.",
+      "data_category_updated": "Catégorie de donnée modifiée avec succès.",
+      "data_category_created": "Catégorie de donnée créée avec succès."
+    },
+    "block_archive_data_category": "Impossible de supprimer cette catégorie de données tant qu'une demande y est associée.",
+    "archive_data_category": "La catégorie de données a été supprimé avec succès."
+  },
+  "document": {
+    "upload_document": {
+      "document_type_required": "Veuillez sélectionner un type de document.",
+      "upload_type_required": "Veuillez sélectionner un type upload.",
+      "document_type_not_found": "Type document n'existe pas.",
+      "cohort_or_application_id_missing": "Id cohorte / application manquant.",
+      "document_uploaded": "Document ajouté avec succès.",
+      "file_too_large": "Le fichier ne doit pas dépasser %maxSize%."
+    },
+    "delete_document": "Document supprimé avec succès.",
+    "missing_document_id": "Identifiant du document manquant.",
+    "no_documents": "Pas de documents à télécharger !"
+  },
+  "message": {
+    "message_add": "Message sauvegardé avec succès."
+  },
+  "operator": {
+    "edit_operator": {
+      "operator_saved": "Intervenant enregistré avec succès."
+    },
+    "archive_operator": "L'intervenant a été supprimé avec succès.",
+    "archive_operator_error": "Une erreur s'est produite lors de l'archifage de l'intervenant : ",
+    "affect_to_committee": {
+      "operator_assigned_to_committee": "Intervenant affecté au comité avec succès."
+    }
+  },
+  "password": {
+    "password_reset_request": "Email envoyé avec succès",
+    "password_change": "Mot de passe enregistré avec succès."
+  },
+  "theme": {
+    "upsert_theme": {
+      "theme_created": "Thème créé avec succès.",
+      "theme_updated": "Thème mis à jour avec succès."
+    },
+    "archive_theme": "Le thème a été archivé avec succès.",
+    "block_archive_theme": "Impossible de supprimer ce thème tant qu'une demande y est associée.",
+    "delete_theme": "Le thème a été supprimé avec succès.",
+    "theme_not_found": "Thème introuvable.",
+    "theme_id_required": "L'ID de theme est requis"
+  },
+  "type_document": {
+    "upsert_type": {
+      "type_document_created": "Type de document créé avec succès.",
+      "type_document_updated": "Type de document mis à jour avec succès."
+    },
+    "archive_type_document": "Le type de document a été supprimé avec succès.",
+    "block_archive_type_document": "Impossible de supprimer ce type de document tant qu'un document y est associé.",
+    "id_required": "L'ID de type document est requis.",
+    "not_found": "Type document n'existe pas."
+  },
+  "user_register": "Utilisateur enregistré avec succès."
+}
